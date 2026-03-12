@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI報告ジェネレーター</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Hiragino Sans',sans-serif;background:#f0f4ff;min-height:100vh;padding:24px 16px}
+h1{text-align:center;font-size:1.4rem;font-weight:800;color:#0f172a;margin-bottom:6px}
+.sub{text-align:center;color:#64748b;font-size:.85rem;margin-bottom:28px}
+.tabs{display:flex;gap:8px;max-width:700px;margin:0 auto 20px}
+.tab{flex:1;padding:10px;border-radius:10px;border:2px solid #e2e8f0;background:#fff;font-size:.9rem;font-weight:700;cursor:pointer;color:#64748b;transition:all .2s}
+.tab.active{background:#3b82f6;color:#fff;border-color:#3b82f6}
+.panel{display:none;max-width:700px;margin:0 auto}
+.panel.active{display:block}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:24px;margin-bottom:16px}
+.card h2{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:16px;border-bottom:2px solid #f1f5f9;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.78rem;font-weight:600;color:#475569}
+.field input{border:1.5px solid #e2e8f0;border-radius:8px;padding:10px 12px;font-size:1rem;color:#0f172a;outline:none;transition:border .2s}
+.field input:focus{border-color:#3b82f6}
+.field.full{grid-column:1/-1}
+.calc-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:.82rem;color:#64748b;background:#f8faff;border-radius:8px;padding:8px 12px}
+.calc-row span{font-weight:700;color:#3b82f6}
+.btn-gen{width:100%;padding:14px;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;font-size:1rem;font-weight:700;border:none;border-radius:12px;cursor:pointer;margin-top:4px;transition:opacity .2s}
+.btn-gen:hover{opacity:.9}
+.output-card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);padding:24px;max-width:700px;margin:0 auto}
+.output-card h2{font-size:1rem;font-weight:700;color:#0f172a;margin-bottom:12px}
+.output-text{background:#f8faff;border:1.5px solid #e2e8f0;border-radius:10px;padding:16px;font-size:.92rem;line-height:1.9;color:#0f172a;white-space:pre-wrap;word-break:break-all;min-height:120px;font-family:'Hiragino Sans',sans-serif}
+.btn-copy{margin-top:12px;padding:12px 24px;background:#10b981;color:#fff;font-weight:700;font-size:.9rem;border:none;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:opacity .2s}
+.btn-copy:hover{opacity:.85}
+.copied{background:#6ee7b7;color:#065f46}
+.nav{text-align:center;margin-top:20px}
+.nav a{color:#3b82f6;font-size:.85rem;text-decoration:none}
+</style>
+</head>
+<body>
+
+<h1>📋 KPI報告ジェネレーター</h1>
+<p class="sub">数値を入力して報告文を自動生成</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('daily')">📅 日次報告</button>
+  <button class="tab" onclick="switchTab('monthly')">📆 月次報告</button>
+</div>
+
+<!-- 日次 -->
+<div class="panel active" id="panel-daily">
+  <div class="card">
+    <h2>▪️ 日次KPI入力</h2>
+    <div class="grid">
+      <div class="field">
+        <label>アポ送信数</label>
+        <input type="number" id="d-sends" placeholder="例: 44" oninput="calcDaily()">
+      </div>
+      <div class="field">
+        <label>アポ確定</label>
+        <input type="number" id="d-appts" placeholder="例: 13" oninput="calcDaily()">
+      </div>
+      <div class="calc-row">
+        アポ化率（自動計算）：<span id="d-appt-rate">-</span>
+      </div>
+      <div class="field">
+        <label>面談数</label>
+        <input type="number" id="d-meetings" placeholder="例: 5" oninput="calcDaily()">
+      </div>
+      <div class="field">
+        <label>着席率（%）</label>
+        <input type="number" id="d-attend" placeholder="例: 100" oninput="calcDaily()">
+      </div>
+      <div class="field">
+        <label>成約数</label>
+        <input type="number" id="d-contracts" placeholder="例: 1" oninput="calcDaily()">
+      </div>
+      <div class="calc-row">
+        成約率（自動計算）：<span id="d-contract-rate">-</span>
+      </div>
+      <div class="field full">
+        <label>着金額（円）</label>
+        <input type="number" id="d-received" placeholder="例: 298000" oninput="calcDaily()">
+      </div>
+    </div>
+    <button class="btn-gen" onclick="generateDaily()">📝 日次報告文を生成</button>
+  </div>
+</div>
+
+<!-- 月次 -->
+<div class="panel" id="panel-monthly">
+  <div class="card">
+    <h2>▪️ 月次KPI入力</h2>
+    <div class="grid">
+      <div class="field">
+        <label>アポ送信数</label>
+        <input type="number" id="m-sends" placeholder="例: 79" oninput="calcMonthly()">
+      </div>
+      <div class="field">
+        <label>アポ確定</label>
+        <input type="number" id="m-appts" placeholder="例: 28" oninput="calcMonthly()">
+      </div>
+      <div class="calc-row">
+        アポ化率（自動計算）：<span id="m-appt-rate">-</span>
+      </div>
+      <div class="field">
+        <label>面談数</label>
+        <input type="number" id="m-meetings" placeholder="例: 6" oninput="calcMonthly()">
+      </div>
+      <div class="field">
+        <label>着席率（%）</label>
+        <input type="number" id="m-attend" placeholder="例: 100" oninput="calcMonthly()">
+      </div>
+      <div class="field">
+        <label>成約数</label>
+        <input type="number" id="m-contracts" placeholder="例: 1" oninput="calcMonthly()">
+      </div>
+      <div class="calc-row">
+        成約率（自動計算）：<span id="m-contract-rate">-</span>
+      </div>
+      <div class="field full">
+        <label>着金額（円）</label>
+        <input type="number" id="m-received" placeholder="例: 298000" oninput="calcMonthly()">
+      </div>
+    </div>
+    <button class="btn-gen" onclick="generateMonthly()">📝 月次報告文を生成</button>
+  </div>
+</div>
+
+<!-- 出力 -->
+<div class="output-card" id="output-section" style="display:none;margin-top:0">
+  <h2>📤 生成された報告文</h2>
+  <div class="output-text" id="output-text"></div>
+  <button class="btn-copy" id="copy-btn" onclick="copyText()">📋 コピーする</button>
+</div>
+
+<div class="nav"><a href="/">← ダッシュボードに戻る</a></div>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', (tab==='daily'&&i===0)||(tab==='monthly'&&i===1)));
+  document.getElementById('panel-daily').classList.toggle('active', tab==='daily');
+  document.getElementById('panel-monthly').classList.toggle('active', tab==='monthly');
+  document.getElementById('output-section').style.display = 'none';
+}
+
+function pct(a, b) {
+  if (!b || b == 0) return '-';
+  return Math.round(a / b * 100) + '%';
+}
+function fmtNum(n) { return n ? parseInt(n).toLocaleString() : '0'; }
+
+function calcDaily() {
+  const sends = +document.getElementById('d-sends').value||0;
+  const appts = +document.getElementById('d-appts').value||0;
+  const meetings = +document.getElementById('d-meetings').value||0;
+  const contracts = +document.getElementById('d-contracts').value||0;
+  document.getElementById('d-appt-rate').textContent = appts&&sends ? Math.round(appts/sends*100)+'%' : '-';
+  document.getElementById('d-contract-rate').textContent = contracts&&meetings ? Math.round(contracts/meetings*100)+'%' : '-';
+}
+
+function calcMonthly() {
+  const sends = +document.getElementById('m-sends').value||0;
+  const appts = +document.getElementById('m-appts').value||0;
+  const meetings = +document.getElementById('m-meetings').value||0;
+  const contracts = +document.getElementById('m-contracts').value||0;
+  document.getElementById('m-appt-rate').textContent = appts&&sends ? Math.round(appts/sends*100)+'%' : '-';
+  document.getElementById('m-contract-rate').textContent = contracts&&meetings ? Math.round(contracts/meetings*100)+'%' : '-';
+}
+
+function generateDaily() {
+  const sends    = +document.getElementById('d-sends').value||0;
+  const appts    = +document.getElementById('d-appts').value||0;
+  const meetings = +document.getElementById('d-meetings').value||0;
+  const attend   = +document.getElementById('d-attend').value||0;
+  const contracts= +document.getElementById('d-contracts').value||0;
+  const received = +document.getElementById('d-received').value||0;
+  const apptRate    = sends ? Math.round(appts/sends*100) : 0;
+  const contractRate= meetings ? Math.round(contracts/meetings*100) : 0;
+
+  const text = `【日次報告】
+▪️KPI
+アポ送信数 ${sends}件
+アポ確定 ${appts}件
+アポ化率 ${apptRate}%
+面談数 ${meetings}件
+着席率 ${attend}%
+成約数　${contracts}
+成約率 ${contractRate}%
+着金額 ${fmtNum(received)}円`;
+
+  showOutput(text);
+}
+
+function generateMonthly() {
+  const sends    = +document.getElementById('m-sends').value||0;
+  const appts    = +document.getElementById('m-appts').value||0;
+  const meetings = +document.getElementById('m-meetings').value||0;
+  const attend   = +document.getElementById('m-attend').value||0;
+  const contracts= +document.getElementById('m-contracts').value||0;
+  const received = +document.getElementById('m-received').value||0;
+  const apptRate    = sends ? Math.round(appts/sends*100) : 0;
+  const contractRate= meetings ? Math.round(contracts/meetings*100) : 0;
+
+  const text = `【月次報告】
+▪️KPI
+アポ送信数 ${sends}件
+アポ確定 ${appts}件
+アポ化率 ${apptRate}%
+面談数 ${meetings}件
+着席率 ${attend}%
+成約数　${contracts}
+成約率 ${contractRate}%
+着金額 ${fmtNum(received)}円`;
+
+  showOutput(text);
+}
+
+function showOutput(text) {
+  document.getElementById('output-text').textContent = text;
+  const sec = document.getElementById('output-section');
+  sec.style.display = 'block';
+  sec.scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('copy-btn').className = 'btn-copy';
+  document.getElementById('copy-btn').textContent = '📋 コピーする';
+}
+
+function copyText() {
+  const text = document.getElementById('output-text').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✅ コピーしました！';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 コピーする';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>

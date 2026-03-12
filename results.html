@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商談結果まとめ｜月2000万円必達</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4ff;--surface:#fff;--border:#e2e8f0;--border2:#f1f5f9;
+  --text:#0f172a;--muted:#475569;--light:#94a3b8;--r:14px;
+  --shadow:0 1px 4px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.12);
+  --green:#10b981;--green-lt:#ecfdf5;--green-md:#6ee7b7;
+  --red:#ef4444;--red-lt:#fef2f2;--red-md:#fca5a5;
+  --blue:#3b82f6;--blue-lt:#dbeafe;--blue-md:#93c5fd;
+  --orange:#f97316;--orange-lt:#ffedd5;--orange-md:#fed7aa;
+  --gold:#f59e0b;--gold-lt:#fef3c7;
+  --purple:#8b5cf6;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter','Hiragino Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 20%,rgba(59,130,246,.07) 0%,transparent 50%),
+    radial-gradient(ellipse at 90% 80%,rgba(16,185,129,.06) 0%,transparent 50%);
+}
+
+/* ── HEADER ── */
+.header{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);
+  background-size:200% 200%;animation:heroShift 8s ease infinite;
+  padding:32px 24px 40px;position:relative;overflow:hidden;
+}
+@keyframes heroShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.1),transparent)}
+.header-inner{max-width:960px;margin:0 auto;position:relative;z-index:1}
+.header-nav{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.nav-back{
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  color:#fff;padding:7px 16px;border-radius:20px;font-size:.78rem;font-weight:700;
+  cursor:pointer;text-decoration:none;backdrop-filter:blur(8px);
+  transition:all .2s;
+}
+.nav-back:hover{background:rgba(255,255,255,.3)}
+.header-title{font-size:clamp(1.6rem,5vw,2.6rem);font-weight:900;color:#fff;letter-spacing:-.03em;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+.header-sub{color:rgba(255,255,255,.8);font-size:.88rem;margin-top:6px}
+
+/* ── WRAP ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── SUMMARY CARDS ── */
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:-28px;position:relative;z-index:2}
+.sum-card{
+  background:#fff;border-radius:var(--r);padding:20px 18px;
+  box-shadow:var(--shadow-md);border-top:4px solid var(--c);
+  transition:transform .2s,box-shadow .2s;
+}
+.sum-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.sum-icon{font-size:1.6rem;margin-bottom:8px}
+.sum-label{font-size:.68rem;font-weight:800;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.sum-count{font-size:2.4rem;font-weight:900;color:var(--c);line-height:1;letter-spacing:-.04em}
+.sum-amount{font-size:.8rem;color:var(--muted);margin-top:4px;font-weight:600}
+.sum-bar{height:4px;background:var(--border2);border-radius:99px;overflow:hidden;margin-top:10px}
+.sum-bar-fill{height:100%;border-radius:99px;background:var(--c);width:0%;transition:width .8s ease}
+
+/* ── MEMBER SUMMARY ── */
+.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.member-card{
+  background:#fff;border-radius:var(--r);padding:20px;
+  box-shadow:var(--shadow);border:1.5px solid var(--border);
+  transition:all .2s;
+}
+.member-card:hover{box-shadow:var(--shadow-md);border-color:#c7d2fe}
+.member-card-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1.5px solid var(--border2)}
+.member-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.member-card-name{font-size:.95rem;font-weight:900;color:var(--text)}
+.member-card-total{font-size:.75rem;color:var(--muted);margin-top:2px}
+.member-stats{display:flex;flex-direction:column;gap:8px}
+.mstat{display:flex;align-items:center;justify-content:space-between}
+.mstat-label{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}
+.mstat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.mstat-val{font-size:.88rem;font-weight:800}
+
+/* ── ADD FORM ── */
+.add-section{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--shadow-md);border:1.5px solid var(--border)}
+.add-title{font-size:1rem;font-weight:900;color:var(--text);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.form-group input,.form-group select,.form-group textarea{
+  background:var(--bg);border:1.5px solid var(--border);border-radius:10px;
+  padding:10px 14px;font-size:.88rem;color:var(--text);font-family:inherit;
+  transition:border-color .2s,box-shadow .2s;outline:none;width:100%;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.15);
+}
+.form-group textarea{resize:vertical;min-height:72px}
+.amount-wrap{position:relative}
+.amount-wrap span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.88rem;font-weight:700}
+.amount-wrap input{padding-left:26px}
+.btn-tmpl{
+  background:#fff;border:1.5px solid rgba(16,185,129,.35);color:#059669;
+  padding:7px 16px;border-radius:8px;font-size:.78rem;font-weight:700;
+  cursor:pointer;font-family:inherit;transition:all .2s;
+}
+.btn-tmpl:hover{background:rgba(16,185,129,.08);border-color:#10b981}
+.btn-add{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;border:none;border-radius:10px;
+  padding:12px 28px;font-size:.88rem;font-weight:800;
+  cursor:pointer;transition:all .2s;font-family:inherit;
+  box-shadow:0 4px 16px rgba(102,126,234,.35);
+}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(102,126,234,.45)}
+.btn-add:active{transform:translateY(0)}
+
+/* ── RESULTS TABLE ── */
+.table-wrap{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-md);border:1.5px solid var(--border)}
+.table-header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid var(--border2)}
+.table-title{font-size:.95rem;font-weight:900;color:var(--text);display:flex;align-items:center;gap:8px}
+.filter-tabs{display:flex;gap:6px}
+.filter-tab{
+  padding:5px 14px;border-radius:20px;font-size:.72rem;font-weight:700;
+  cursor:pointer;border:1.5px solid var(--border);background:transparent;color:var(--muted);
+  font-family:inherit;transition:all .2s;
+}
+.filter-tab.active,.filter-tab:hover{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(102,126,234,.3)}
+
+.results-table{width:100%;border-collapse:collapse}
+.results-table th{font-size:.65rem;font-weight:800;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;text-align:left;background:#f8faff;border-bottom:2px solid var(--border2)}
+.results-table td{padding:13px 16px;border-bottom:1px solid var(--border2);font-size:.86rem;vertical-align:middle}
+.results-table tr:last-child td{border-bottom:none}
+.results-table tr:hover td{background:#f8faff}
+.results-table .empty-row td{text-align:center;color:var(--light);padding:40px;font-size:.9rem}
+
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:800;white-space:nowrap}
+.badge-成約{background:var(--green-lt);color:var(--green);border:1.5px solid var(--green-md)}
+.badge-未成約{background:var(--red-lt);color:var(--red);border:1.5px solid var(--red-md)}
+.badge-二回目遷移{background:var(--blue-lt);color:var(--blue);border:1.5px solid var(--blue-md)}
+.badge-キャンセル{background:var(--orange-lt);color:var(--orange);border:1.5px solid var(--orange-md)}
+.badge-決済待ち{background:#f5f3ff;color:#7c3aed;border:1.5px solid #c4b5fd}
+
+.amount-cell{font-weight:800;color:var(--green)}
+.amount-cell.zero{color:var(--light);font-weight:500}
+
+.btn-delete{
+  background:none;border:none;color:var(--light);cursor:pointer;
+  font-size:1rem;padding:4px 8px;border-radius:6px;transition:all .2s;
+}
+.btn-delete:hover{background:var(--red-lt);color:var(--red)}
+
+/* ── SEC ── */
+.section{padding:32px 0 0}
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.sec-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;box-shadow:var(--shadow)}
+.sec-title{font-size:.7rem;font-weight:800;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:#1e293b;color:#fff;padding:12px 20px;border-radius:10px;
+  font-size:.84rem;font-weight:700;box-shadow:var(--shadow-lg);
+  transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── CHARTS ── */
+.charts-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.chart-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--shadow-md)}
+.chart-title{font-size:.88rem;font-weight:900;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.chart-sub{font-size:.72rem;color:var(--muted);margin-bottom:20px}
+@media(max-width:720px){.charts-grid{grid-template-columns:1fr}}
+
+/* ── FOOTER ── */
+.footer{text-align:center;padding:40px 20px 60px;color:var(--light);font-size:.78rem}
+
+@media(max-width:760px){
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .member-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .filter-tabs{flex-wrap:wrap}
+}
+@media(max-width:500px){
+  .summary{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .header{padding:24px 16px 36px}
+  .wrap{padding:0 14px}
+}
+/* ── PASSWORD OVERLAY ── */
+#pw-overlay{
+  position:fixed;inset:0;z-index:99999;
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);
+  background-size:200% 200%;animation:heroShift 8s ease infinite;
+  display:flex;align-items:center;justify-content:center;
+}
+.pw-box{
+  background:#fff;border-radius:20px;padding:40px 36px;
+  box-shadow:0 24px 60px rgba(0,0,0,.25);
+  text-align:center;width:100%;max-width:340px;
+}
+.pw-icon{font-size:2.8rem;margin-bottom:12px}
+.pw-title{font-size:1.2rem;font-weight:900;color:#0f172a;margin-bottom:4px}
+.pw-sub{font-size:.82rem;color:#64748b;margin-bottom:24px}
+.pw-input{
+  width:100%;border:2px solid #e2e8f0;border-radius:10px;
+  padding:12px 16px;font-size:1rem;font-family:inherit;
+  text-align:center;letter-spacing:.15em;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.pw-input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,.15)}
+.pw-btn{
+  width:100%;margin-top:14px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;border:none;border-radius:10px;
+  padding:13px;font-size:.92rem;font-weight:800;
+  cursor:pointer;font-family:inherit;
+  box-shadow:0 4px 16px rgba(102,126,234,.4);
+  transition:all .2s;
+}
+.pw-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(102,126,234,.5)}
+.pw-error{font-size:.8rem;color:#ef4444;margin-top:10px;min-height:1.2em;font-weight:600}
+
+/* ── RECORDING ── */
+.rec-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#fee2e2;color:#dc2626;
+  border:1px solid #fca5a5;border-radius:20px;
+  padding:2px 10px;font-size:.7rem;font-weight:800;
+}
+.rec-dot{width:7px;height:7px;border-radius:50%;background:#dc2626;animation:blink2 1s ease-in-out infinite}
+@keyframes blink2{0%,100%{opacity:1}50%{opacity:.3}}
+.rec-url-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#dbeafe;color:#2563eb;border:1px solid #bfdbfe;
+  border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:700;
+  text-decoration:none;transition:all .2s;white-space:nowrap;
+}
+.rec-url-badge:hover{background:#bfdbfe}
+
+/* ── MODAL ── */
+.modal-bg{
+  position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.5);
+  backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
+}
+.modal{
+  background:#fff;border-radius:16px;padding:32px;
+  width:100%;max-width:480px;box-shadow:0 24px 60px rgba(0,0,0,.2);
+}
+.modal-title{font-size:1rem;font-weight:900;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.modal-close{background:none;border:none;cursor:pointer;font-size:1.2rem;margin-left:auto;color:#94a3b8}
+</style>
+</head>
+<body>
+
+<!-- ════ PASSWORD OVERLAY ════ -->
+<div id="pw-overlay">
+  <div class="pw-box">
+    <div class="pw-icon">🔐</div>
+    <div class="pw-title">チーム専用ページ</div>
+    <div class="pw-sub">パスワードを入力してください</div>
+    <input class="pw-input" id="pw-input" type="password" placeholder="••••••••"
+      onkeydown="if(event.key==='Enter')checkPw()">
+    <button class="pw-btn" onclick="checkPw()">入室する →</button>
+    <div class="pw-error" id="pw-error"></div>
+  </div>
+</div>
+
+<!-- ════ DETAIL MODAL ════ -->
+<div class="modal-bg" id="detail-modal" style="display:none">
+  <div class="modal" style="max-width:560px;max-height:90vh;overflow-y:auto">
+    <div class="modal-title">📋 商談詳細 <button class="modal-close" onclick="document.getElementById('detail-modal').style.display='none'">✕</button></div>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<!-- ════ PROGRESS UPDATE MODAL ════ -->
+<div class="modal-bg" id="update-modal" style="display:none">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-title">🔄 進捗を更新 <button class="modal-close" onclick="document.getElementById('update-modal').style.display='none'">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">新しい結果</div>
+        <select id="upd-result" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="">選択してください</option>
+          <option value="成約">✅ 成約</option>
+          <option value="決済待ち">💳 決済待ち</option>
+          <option value="二回目遷移">🔄 二回目遷移（継続）</option>
+          <option value="未成約">❌ 未成約</option>
+          <option value="キャンセル">🚫 キャンセル</option>
+        </select>
+      </div>
+      <div id="upd-amount-wrap">
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">着金額（成約の場合）</div>
+        <div class="amount-wrap"><span>¥</span><input type="number" id="upd-amount" placeholder="0" min="0" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px 10px 26px;font-size:.9rem;font-family:inherit;outline:none"></div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">更新メモ</div>
+        <textarea id="upd-memo" placeholder="結果の詳細、次回対応など..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.88rem;font-family:inherit;outline:none;min-height:72px;resize:vertical"></textarea>
+      </div>
+      <button onclick="saveUpdate()" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;padding:13px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(102,126,234,.3)">✅ 更新する</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ EDIT MODAL ════ -->
+<div class="modal-bg" id="edit-modal" style="display:none">
+  <div class="modal" style="max-width:480px;max-height:90vh;overflow-y:auto">
+    <div class="modal-title">✏️ 商談データを編集 <button class="modal-close" onclick="document.getElementById('edit-modal').style.display='none'">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">担当メンバー</div>
+        <select id="edit-member" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="福地雅哉">🦁 福地 雅哉</option>
+          <option value="川合篤志">🤙 川合 篤志</option>
+          <option value="袖野椋可">🌟 袖野 椋可</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">顧客名</div>
+        <input type="text" id="edit-client" placeholder="田中太郎" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">商談日</div>
+        <input type="date" id="edit-date" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">結果</div>
+        <select id="edit-result" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+          <option value="成約">✅ 成約</option>
+          <option value="決済待ち">💳 決済待ち</option>
+          <option value="二回目遷移">🔄 二回目遷移（継続）</option>
+          <option value="未成約">❌ 未成約</option>
+          <option value="キャンセル">🚫 キャンセル</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">着金額</div>
+        <div class="amount-wrap"><span>¥</span><input type="number" id="edit-amount" placeholder="0" min="0" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px 10px 26px;font-size:.9rem;font-family:inherit;outline:none"></div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">商品名</div>
+        <input type="text" id="edit-product" placeholder="商品・コース名" style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">営業録画URL</div>
+        <input type="url" id="edit-recurl" placeholder="https://loom.com/..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.9rem;font-family:inherit;outline:none" onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">メモ</div>
+        <textarea id="edit-memo" placeholder="備考..." style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.88rem;font-family:inherit;outline:none;min-height:72px;resize:vertical"></textarea>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button onclick="saveEdit()" style="flex:1;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;padding:13px;font-size:.9rem;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(102,126,234,.3)">💾 保存する</button>
+        <button onclick="deleteRecord()" style="background:#fef2f2;color:#ef4444;border:1.5px solid #fca5a5;border-radius:10px;padding:13px 18px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit">🗑 削除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ RECORDING MODAL ════ -->
+<div class="modal-bg" id="rec-modal" style="display:none">
+  <div class="modal">
+    <div class="modal-title">🎙 営業録画・録音を追加 <button class="modal-close" onclick="closeRecModal()">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">録画URL（Google Drive / YouTube など）</div>
+        <input type="url" id="rec-url" placeholder="https://drive.google.com/..."
+          style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.88rem;font-family:inherit;outline:none"
+          onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+      <div>
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">メモ</div>
+        <input type="text" id="rec-note" placeholder="録画のポイント、時間など"
+          style="width:100%;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 14px;font-size:.88rem;font-family:inherit;outline:none"
+          onfocus="this.style.borderColor='#8b5cf6'" onblur="this.style.borderColor='#e2e8f0'">
+      </div>
+      <div style="border-top:1px solid #f1f5f9;padding-top:14px">
+        <div style="font-size:.7rem;font-weight:700;color:#64748b;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">ブラウザで直接録音</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="rec-start-btn" onclick="startRec()"
+            style="background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit">
+            🎙 録音開始
+          </button>
+          <button id="rec-stop-btn" onclick="stopRec()" disabled
+            style="background:#f1f5f9;color:#94a3b8;border:none;border-radius:8px;padding:9px 18px;font-size:.82rem;font-weight:800;cursor:not-allowed;font-family:inherit">
+            ⏹ 停止
+          </button>
+          <span id="rec-status" style="font-size:.78rem;color:#64748b"></span>
+        </div>
+        <audio id="rec-playback" controls style="display:none;width:100%;margin-top:10px;border-radius:8px"></audio>
+      </div>
+      <button onclick="saveRec()"
+        style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;padding:12px;font-size:.88rem;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(102,126,234,.3)">
+        💾 保存する
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-nav">
+      <a href="index.html" class="nav-back">← ダッシュボードに戻る</a>
+    </div>
+    <div class="header-title">📋 商談結果まとめ</div>
+    <div class="header-sub">2026年3月 — 福地・川合・袖野チーム</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- SUMMARY CARDS -->
+<div class="summary">
+  <div class="sum-card" style="--c:#10b981">
+    <div class="sum-icon">✅</div>
+    <div class="sum-label">成約</div>
+    <div class="sum-count" id="cnt-成約">0</div>
+    <div class="sum-amount" id="amt-成約">¥0</div>
+    <div class="sum-bar"><div class="sum-bar-fill" id="bar-成約"></div></div>
+  </div>
+  <div class="sum-card" style="--c:#3b82f6">
+    <div class="sum-icon">🔄</div>
+    <div class="sum-label">二回目遷移</div>
+    <div class="sum-count" id="cnt-二回目遷移">0</div>
+    <div class="sum-amount" id="amt-二回目遷移">見込み ¥0</div>
+    <div class="sum-bar"><div class="sum-bar-fill" id="bar-二回目遷移"></div></div>
+  </div>
+  <div class="sum-card" style="--c:#ef4444">
+    <div class="sum-icon">❌</div>
+    <div class="sum-label">未成約</div>
+    <div class="sum-count" id="cnt-未成約">0</div>
+    <div class="sum-amount" id="amt-未成約">—</div>
+    <div class="sum-bar"><div class="sum-bar-fill" id="bar-未成約"></div></div>
+  </div>
+  <div class="sum-card" style="--c:#f97316">
+    <div class="sum-icon">🚫</div>
+    <div class="sum-label">キャンセル</div>
+    <div class="sum-count" id="cnt-キャンセル">0</div>
+    <div class="sum-amount" id="amt-キャンセル">—</div>
+    <div class="sum-bar"><div class="sum-bar-fill" id="bar-キャンセル"></div></div>
+  </div>
+  <div class="sum-card" style="--c:#7c3aed">
+    <div class="sum-icon">💳</div>
+    <div class="sum-label">決済待ち</div>
+    <div class="sum-count" id="cnt-決済待ち">0</div>
+    <div class="sum-amount" id="amt-決済待ち">見込み ¥0</div>
+    <div class="sum-bar"><div class="sum-bar-fill" id="bar-決済待ち"></div></div>
+  </div>
+</div>
+
+<!-- MEMBER SUMMARY -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#fef3c7">👑</div>
+    <div class="sec-title">メンバー別集計</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="member-grid" id="member-grid">
+    <!-- JS生成 -->
+  </div>
+</div>
+
+<!-- PASTE IMPORT -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#dcfce7">📋</div>
+    <div class="sec-title">コピペで一括登録</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="add-section" style="border-color:rgba(16,185,129,.25);background:linear-gradient(135deg,#f0fdf4,#ecfdf5)">
+    <div class="add-title" style="margin-bottom:8px">📋 スプレッドシート・LINEからコピペ</div>
+    <p style="font-size:.8rem;color:var(--muted);margin-bottom:16px;line-height:1.6">
+      以下のテキストエリアに直接貼り付けてください。<br>
+      <strong>対応フォーマット①</strong>　スプレッドシート（列：担当者　顧客名　結果　着金額　メモ）<br>
+      <strong>対応フォーマット②</strong>　自由テキスト（「福地　田中様　成約　1000000」など1行1件）
+    </p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <button class="btn-tmpl" onclick="copyTemplate()">📄 テンプレをコピー</button>
+      <button class="btn-tmpl" onclick="clearPaste()">🗑 クリア</button>
+    </div>
+    <textarea id="paste-area"
+      placeholder="ここに貼り付け（Ctrl+V / ⌘V）&#10;&#10;例：&#10;福地雅哉	田中様	成約	1000000	スタンダードプラン&#10;川合篤志	鈴木様	二回目遷移	500000	再訪問予定3/15&#10;袖野椋可	佐藤様	未成約		検討中との回答"
+      style="width:100%;min-height:140px;background:#fff;border:2px dashed rgba(16,185,129,.4);border-radius:12px;padding:14px;font-size:.84rem;font-family:'Inter','Hiragino Sans',sans-serif;color:var(--text);resize:vertical;outline:none;line-height:1.7;transition:border-color .2s"
+      oninput="previewPaste()"
+      onfocus="this.style.borderColor='#10b981'"
+      onblur="this.style.borderColor='rgba(16,185,129,.4)'"
+    ></textarea>
+    <!-- PREVIEW -->
+    <div id="paste-preview" style="display:none;margin-top:14px">
+      <div style="font-size:.72rem;font-weight:800;color:#059669;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">✅ 読み取り結果プレビュー</div>
+      <div style="overflow-x:auto;border-radius:10px;border:1.5px solid rgba(16,185,129,.2)">
+        <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+          <thead>
+            <tr style="background:rgba(16,185,129,.08)">
+              <th style="padding:8px 12px;text-align:left;font-size:.65rem;color:#059669;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(16,185,129,.15)">担当</th>
+              <th style="padding:8px 12px;text-align:left;font-size:.65rem;color:#059669;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(16,185,129,.15)">顧客名</th>
+              <th style="padding:8px 12px;text-align:left;font-size:.65rem;color:#059669;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(16,185,129,.15)">結果</th>
+              <th style="padding:8px 12px;text-align:left;font-size:.65rem;color:#059669;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(16,185,129,.15)">着金額</th>
+              <th style="padding:8px 12px;text-align:left;font-size:.65rem;color:#059669;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid rgba(16,185,129,.15)">メモ</th>
+              <th style="padding:8px 12px;border-bottom:1px solid rgba(16,185,129,.15)"></th>
+            </tr>
+          </thead>
+          <tbody id="paste-preview-body"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button class="btn-add" onclick="importPaste()" style="background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 16px rgba(16,185,129,.35)">✅ <span id="paste-count">0</span>件を一括登録する</button>
+        <span style="font-size:.78rem;color:var(--muted)">読み取れなかった行はスキップされます</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD FORM -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#ede9fe">➕</div>
+    <div class="sec-title">1件ずつ入力</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="add-section">
+    <div class="add-title">📝 商談結果を登録</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>担当メンバー</label>
+        <select id="f-member">
+          <option value="">選択してください</option>
+          <option value="福地雅哉">🦁 福地 雅哉</option>
+          <option value="川合篤志">🤙 川合 篤志</option>
+          <option value="袖野椋可">🌟 袖野 椋可</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>顧客名</label>
+        <input type="text" id="f-client" placeholder="例：田中様">
+      </div>
+      <div class="form-group">
+        <label>商談日</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="form-group">
+        <label>結果</label>
+        <select id="f-result">
+          <option value="">選択してください</option>
+          <option value="成約">✅ 成約</option>
+          <option value="決済待ち">💳 決済待ち</option>
+          <option value="二回目遷移">🔄 二回目遷移</option>
+          <option value="未成約">❌ 未成約</option>
+          <option value="キャンセル">🚫 キャンセル</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>着金額（成約・二回目の場合）</label>
+        <div class="amount-wrap">
+          <span>¥</span>
+          <input type="number" id="f-amount" placeholder="0" min="0">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>商品名 / プラン</label>
+        <input type="text" id="f-product" placeholder="例：スタンダードプラン">
+      </div>
+      <div class="form-group">
+        <label>営業録画URL（任意）</label>
+        <input type="url" id="f-recurl" placeholder="https://drive.google.com/...">
+      </div>
+      <div class="form-group full">
+        <label>メモ・備考</label>
+        <textarea id="f-memo" placeholder="次回フォロー内容、断り理由、商談の状況など..."></textarea>
+      </div>
+    </div>
+    <div style="margin-top:20px;display:flex;align-items:center;gap:12px">
+      <button class="btn-add" onclick="addResult()">➕ 登録する</button>
+      <span style="font-size:.78rem;color:var(--light)">データはブラウザに自動保存されます</span>
+    </div>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="section" id="charts-section" style="display:none">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#dbeafe">📈</div>
+    <div class="sec-title">売上グラフ</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="charts-grid">
+    <!-- 累計着金額 -->
+    <div class="chart-card">
+      <div class="chart-title">📈 累計着金額の推移</div>
+      <div class="chart-sub">日別の成約金額と月間目標（¥2,000万）に対する進捗</div>
+      <canvas id="chart-cumulative" height="200"></canvas>
+    </div>
+    <!-- メンバー別 -->
+    <div class="chart-card">
+      <div class="chart-title">👑 メンバー別着金額</div>
+      <div class="chart-sub">現時点の着金額ランキング</div>
+      <canvas id="chart-members" height="200"></canvas>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <div class="chart-card">
+      <div class="chart-title">📊 日別 結果内訳</div>
+      <div class="chart-sub">成約・二回目遷移・未成約・キャンセルの日別件数</div>
+      <canvas id="chart-daily" height="100"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS TABLE -->
+<div class="section" style="padding-bottom:60px">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#dbeafe">📊</div>
+    <div class="sec-title">商談一覧</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="table-wrap">
+    <div class="table-header">
+      <div class="table-title">📋 全商談ログ（<span id="total-count">0</span>件）</div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter('all',this)">すべて</button>
+        <button class="filter-tab" onclick="setFilter('成約',this)">✅ 成約</button>
+        <button class="filter-tab" onclick="setFilter('決済待ち',this)">💳 決済待ち</button>
+        <button class="filter-tab" onclick="setFilter('二回目遷移',this)">🔄 二回目</button>
+        <button class="filter-tab" onclick="setFilter('未成約',this)">❌ 未成約</button>
+        <button class="filter-tab" onclick="setFilter('キャンセル',this)">🚫 キャンセル</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>商談日</th>
+            <th>担当</th>
+            <th>顧客名</th>
+            <th>商品名</th>
+            <th>結果</th>
+            <th>着金額</th>
+            <th>録画</th>
+            <th>メモ</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody">
+          <tr class="empty-row"><td colspan="9">まだデータがありません。上のフォームから商談結果を登録してください 📝</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- .wrap -->
+
+<div class="footer">商談結果まとめ — 2026年3月　チーム一丸 🔥</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══ PASSWORD (disabled) ══ */
+document.getElementById('pw-overlay').style.display = 'none';
+
+/* ══════════════════════════════════
+   グラフ
+══════════════════════════════════ */
+let chartCumulative = null, chartMembers = null, chartDaily = null;
+
+Chart.defaults.font.family = "'Inter','Hiragino Sans',sans-serif";
+Chart.defaults.color = '#64748b';
+
+function renderCharts() {
+  if (!records.length) {
+    document.getElementById('charts-section').style.display = 'none';
+    return;
+  }
+  document.getElementById('charts-section').style.display = 'block';
+
+  // 日付一覧（ソート済み）
+  const allDates = [...new Set(records.map(r => r.date))].sort();
+  const TARGET = 20000000;
+
+  // ── 累計着金額チャート ──
+  {
+    let cum = 0;
+    const cumData = allDates.map(d => {
+      cum += records.filter(r => r.date === d && r.result === '成約').reduce((s,r)=>s+(r.amount||0),0);
+      return cum;
+    });
+    // 目標ライン（全日共通）
+    const targetData = allDates.map(() => TARGET);
+
+    if (chartCumulative) chartCumulative.destroy();
+    chartCumulative = new Chart(document.getElementById('chart-cumulative'), {
+      type: 'line',
+      data: {
+        labels: allDates.map(d => d.slice(5).replace('-','/')),
+        datasets: [
+          {
+            label: '累計着金額',
+            data: cumData,
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16,185,129,.12)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: '#10b981',
+            pointRadius: 5,
+            pointHoverRadius: 8,
+          },
+          {
+            label: '月間目標 ¥2,000万',
+            data: targetData,
+            borderColor: '#f59e0b',
+            borderDash: [6,4],
+            borderWidth: 2,
+            pointRadius: 0,
+            fill: false,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 12, weight: '700' }, usePointStyle: true } },
+          tooltip: {
+            callbacks: {
+              label: ctx => ' ' + (ctx.dataset.label || '') + ': ¥' + ctx.parsed.y.toLocaleString()
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: {
+              callback: v => v >= 10000 ? '¥'+(v/10000).toFixed(v%10000===0?0:1)+'万' : '¥'+v.toLocaleString(),
+              maxTicksLimit: 6,
+            },
+            grid: { color: 'rgba(0,0,0,.05)' }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  // ── メンバー別着金額 ──
+  {
+    const MKEYS = ['福地雅哉','川合篤志','袖野椋可'];
+    const MLABELS = ['福地 雅哉','川合 篤志','袖野 椋可'];
+    const amounts = MKEYS.map(k => records.filter(r=>r.member===k&&r.result==='成約').reduce((s,r)=>s+(r.amount||0),0));
+    const colors = ['rgba(245,158,11,.8)','rgba(59,130,246,.8)','rgba(249,115,22,.8)'];
+    const borders = ['#f59e0b','#3b82f6','#f97316'];
+
+    if (chartMembers) chartMembers.destroy();
+    chartMembers = new Chart(document.getElementById('chart-members'), {
+      type: 'doughnut',
+      data: {
+        labels: MLABELS,
+        datasets: [{ data: amounts, backgroundColor: colors, borderColor: borders, borderWidth: 2, hoverOffset: 8 }]
+      },
+      options: {
+        responsive: true,
+        cutout: '62%',
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 12, weight: '700' }, usePointStyle: true, padding: 12 } },
+          tooltip: {
+            callbacks: { label: ctx => ' ' + ctx.label + ': ¥' + ctx.parsed.toLocaleString() }
+          }
+        }
+      }
+    });
+  }
+
+  // ── 日別 結果内訳 ──
+  {
+    const RLIST = ['成約','決済待ち','二回目遷移','未成約','キャンセル'];
+    const RCOLORS = ['rgba(16,185,129,.8)','rgba(59,130,246,.8)','rgba(239,68,68,.8)','rgba(249,115,22,.8)'];
+    const RBORDERS = ['#10b981','#3b82f6','#ef4444','#f97316'];
+
+    const datasets = RLIST.map((res, i) => ({
+      label: res,
+      data: allDates.map(d => records.filter(r=>r.date===d&&r.result===res).length),
+      backgroundColor: RCOLORS[i],
+      borderColor: RBORDERS[i],
+      borderWidth: 1.5,
+      borderRadius: 6,
+    }));
+
+    if (chartDaily) chartDaily.destroy();
+    chartDaily = new Chart(document.getElementById('chart-daily'), {
+      type: 'bar',
+      data: { labels: allDates.map(d => d.slice(5).replace('-','/')), datasets },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { font: { size: 12, weight: '700' }, usePointStyle: true } },
+        },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: 'rgba(0,0,0,.05)' } }
+        }
+      }
+    });
+  }
+}
+
+/* ══ CONSTANTS ══ */
+const MEMBERS = [
+  { key:'福地雅哉', label:'福地 雅哉', icon:'🦁', bg:'linear-gradient(135deg,#fef3c7,#fde68a)', color:'#d97706' },
+  { key:'川合篤志', label:'川合 篤志', icon:'🤙', bg:'linear-gradient(135deg,#dbeafe,#bfdbfe)', color:'#2563eb' },
+  { key:'袖野椋可', label:'袖野 椋可', icon:'🌟', bg:'linear-gradient(135deg,#ffedd5,#fed7aa)', color:'#ea580c' },
+];
+const RESULTS = ['成約','決済待ち','二回目遷移','未成約','キャンセル'];
+const RESULT_ICONS = {'成約':'✅','二回目遷移':'🔄','未成約':'❌','キャンセル':'🚫','決済待ち':'💳'};
+const RESULT_COLORS = {'成約':'#10b981','二回目遷移':'#3b82f6','未成約':'#ef4444','キャンセル':'#f97316','決済待ち':'#7c3aed'};
+
+let records = [];
+let currentFilter = 'all';
+
+/* ── API同期 ── */
+async function loadFromServer() {
+  try {
+    const res = await fetch('/api/records');
+    if (res.ok) {
+      const serverData = await res.json();
+      // サーバーが空でlocalStorageにデータがある場合はマイグレーション
+      if (serverData.length === 0) {
+        const local = JSON.parse(localStorage.getItem('deal-results-v1') || '[]');
+        if (local.length > 0) {
+          records = local;
+          // サーバーに保存して移行完了
+          await fetch('/api/records', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(records)
+          });
+          showToast('✅ データを復元しました（' + records.length + '件）');
+        } else {
+          records = [];
+        }
+      } else {
+        records = serverData;
+      }
+      render();
+    }
+  } catch(e) {
+    records = JSON.parse(localStorage.getItem('deal-results-v1') || '[]');
+    render();
+  }
+}
+loadFromServer();
+
+// 30秒ごとに最新データを取得
+setInterval(loadFromServer, 30000);
+// タブがアクティブになったら更新
+document.addEventListener('visibilitychange', () => { if (!document.hidden) loadFromServer(); });
+
+/* ── 日付デフォルト ── */
+document.getElementById('f-date').value = new Date().toISOString().slice(0,10);
+
+/* ── 登録 ── */
+function addResult() {
+  const member = document.getElementById('f-member').value;
+  const client = document.getElementById('f-client').value.trim();
+  const date   = document.getElementById('f-date').value;
+  const result = document.getElementById('f-result').value;
+  const amount = parseInt(document.getElementById('f-amount').value) || 0;
+  const product= document.getElementById('f-product').value.trim();
+  const recurl = document.getElementById('f-recurl').value.trim();
+  const memo   = document.getElementById('f-memo').value.trim();
+
+  if (!member) return showToast('❗ 担当メンバーを選択してください');
+  if (!client) return showToast('❗ 顧客名を入力してください');
+  if (!date)   return showToast('❗ 商談日を選択してください');
+  if (!result) return showToast('❗ 結果を選択してください');
+
+  const rec = { id: Date.now(), member, client, date, result, amount, product, recurl, memo, recordings: [] };
+  records.unshift(rec);
+  save();
+  render();
+  clearForm();
+  showToast('✅ 登録しました！');
+}
+
+function clearForm() {
+  document.getElementById('f-member').value = '';
+  document.getElementById('f-client').value = '';
+  document.getElementById('f-result').value = '';
+  document.getElementById('f-amount').value = '';
+  document.getElementById('f-product').value = '';
+  document.getElementById('f-recurl').value = '';
+  document.getElementById('f-memo').value = '';
+}
+
+/* ── 削除 ── */
+function deleteRecord(id) {
+  if (!confirm('このデータを削除しますか？')) return;
+  records = records.filter(r => r.id !== id);
+  save();
+  render();
+  showToast('🗑 削除しました');
+}
+
+/* ── 保存 ── */
+function save() {
+  localStorage.setItem('deal-results-v1', JSON.stringify(records)); // フォールバック
+  fetch('/api/records', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(records)
+  }).catch(() => {}); // エラーは無視（オフライン時）
+}
+
+/* ── フィルター ── */
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+/* ── 全体レンダリング ── */
+function render() {
+  renderSummary();
+  renderMembers();
+  renderTable();
+  renderCharts();
+}
+
+/* ── サマリー ── */
+function renderSummary() {
+  const total = records.length;
+  RESULTS.forEach(r => {
+    const recs = records.filter(x => x.result === r);
+    const cnt = recs.length;
+    const amt = recs.reduce((s,x) => s + x.amount, 0);
+    document.getElementById(`cnt-${r}`).textContent = cnt;
+    const amtEl = document.getElementById(`amt-${r}`);
+    if (r === '成約') amtEl.textContent = '着金 ' + fmtYen(amt);
+    else if (r === '二回目遷移') amtEl.textContent = '見込み ' + fmtYen(amt);
+    else if (r === '決済待ち') amtEl.textContent = '見込み ' + fmtYen(amt);
+    else amtEl.textContent = '—';
+    const bar = document.getElementById(`bar-${r}`);
+    bar.style.width = total > 0 ? (cnt / total * 100) + '%' : '0%';
+  });
+}
+
+/* ── メンバー別 ── */
+function renderMembers() {
+  const grid = document.getElementById('member-grid');
+  grid.innerHTML = MEMBERS.map(m => {
+    const mrecs = records.filter(r => r.member === m.key);
+    const counts = {};
+    RESULTS.forEach(r => { counts[r] = mrecs.filter(x => x.result === r).length; });
+    const totalAmt = mrecs.filter(x => x.result === '成約').reduce((s,x) => s + x.amount, 0);
+    return `
+    <div class="member-card">
+      <div class="member-card-header">
+        <div class="member-avatar" style="background:${m.bg}">${m.icon}</div>
+        <div>
+          <div class="member-card-name">${m.label}</div>
+          <div class="member-card-total">着金 ${fmtYen(totalAmt)} ／ ${mrecs.length}件</div>
+        </div>
+      </div>
+      <div class="member-stats">
+        ${RESULTS.map(r => `
+        <div class="mstat">
+          <div class="mstat-label">
+            <div class="mstat-dot" style="background:${RESULT_COLORS[r]}"></div>
+            ${RESULT_ICONS[r]} ${r}
+          </div>
+          <div class="mstat-val" style="color:${RESULT_COLORS[r]}">${counts[r]}件</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ── テーブル ── */
+function renderTable() {
+  const tbody = document.getElementById('results-tbody');
+  const filtered = currentFilter === 'all' ? records : records.filter(r => r.result === currentFilter);
+  document.getElementById('total-count').textContent = records.length;
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="8">該当するデータがありません 📝</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(r => {
+    const m = MEMBERS.find(x => x.key === r.member) || {};
+    const amtTxt = r.amount > 0
+      ? `<span class="amount-cell">${fmtYen(r.amount)}</span>`
+      : `<span class="amount-cell zero">—</span>`;
+    const memo = r.memo ? `<span title="${esc(r.memo)}" style="cursor:help;color:var(--muted)">${esc(r.memo.slice(0,20))}${r.memo.length>20?'…':''}</span>` : '<span style="color:var(--light)">—</span>';
+    const recs = r.recordings || [];
+    const hasUrl = r.recurl && r.recurl.trim();
+    const recCell = (hasUrl || recs.length > 0)
+      ? `<div style="display:flex;flex-direction:column;gap:4px">
+          ${hasUrl ? `<a class="rec-url-badge" href="${esc(r.recurl)}" target="_blank" onclick="event.stopPropagation()">🎬 見る</a>` : ''}
+          ${recs.map(rc => `<audio src="${rc.url}" controls style="height:24px;width:120px;border-radius:6px" onclick="event.stopPropagation()"></audio>`).join('')}
+        </div>`
+      : `<span style="color:var(--light);font-size:.8rem">—</span>`;
+    const updBtn = r.result === '二回目遷移'
+      ? `<button onclick="event.stopPropagation();openUpdateModal(${r.id})" style="background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:none;border-radius:6px;padding:4px 10px;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap;margin-bottom:4px;display:block">🔄 進捗更新</button>` : '';
+    return `
+    <tr style="cursor:pointer" onclick="openDetail(${r.id})">
+      <td style="color:var(--muted);white-space:nowrap">${fmtDate(r.date)}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span style="font-size:1.1rem">${m.icon||'👤'}</span>
+          <span style="font-weight:700;font-size:.85rem">${(m.label||r.member).replace(' ','&nbsp;')}</span>
+        </div>
+      </td>
+      <td style="font-weight:700">${esc(r.client)}</td>
+      <td style="color:var(--muted);font-size:.82rem">${r.product ? esc(r.product) : '<span style="color:var(--light)">—</span>'}</td>
+      <td>${updBtn}<span class="badge badge-${r.result}">${RESULT_ICONS[r.result]||''} ${r.result}</span></td>
+      <td>${amtTxt}</td>
+      <td onclick="event.stopPropagation();openRecModal(${r.id})">${recCell}<span style="color:#94a3b8;font-size:.7rem;cursor:pointer">＋録画追加</span></td>
+      <td style="max-width:160px">${memo}</td>
+      <td><button class="btn-delete" onclick="event.stopPropagation();deleteRecord(${r.id})" title="削除">🗑</button></td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── UTILS ── */
+function fmtYen(n) {
+  if (!n) return '¥0';
+  if (n >= 10000) return '¥' + (n / 10000).toFixed(n % 10000 === 0 ? 0 : 1) + '万';
+  return '¥' + n.toLocaleString();
+}
+function fmtDate(s) {
+  if (!s) return '—';
+  const [y,m,d] = s.split('-');
+  return `${m}/${d}`;
+}
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ══════════════════════════════════
+   詳細モーダル
+══════════════════════════════════ */
+function openDetail(id) {
+  const r = records.find(x => x.id === id); if (!r) return;
+  const m = MEMBERS.find(x => x.key === r.member) || {};
+  const history = r.history || [];
+  const recs = r.recordings || [];
+
+  const historyHtml = history.length ? `
+    <div style="margin-top:16px">
+      <div style="font-size:.7rem;font-weight:800;color:#64748b;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">📝 進捗履歴</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${history.map(h => `
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f8faff;border-radius:8px;border-left:3px solid ${RESULT_COLORS[h.result]||'#e2e8f0'}">
+            <div style="flex-shrink:0">
+              <div style="font-size:.72rem;color:#94a3b8">${h.date}</div>
+              <span class="badge badge-${h.result}" style="margin-top:4px;display:inline-flex">${RESULT_ICONS[h.result]||''} ${h.result}</span>
+            </div>
+            <div style="font-size:.82rem;color:#475569;line-height:1.5">${h.memo ? esc(h.memo) : '—'}</div>
+          </div>`).join('')}
+      </div>
+    </div>` : '';
+
+  document.getElementById('detail-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #f1f5f9">
+      <div style="width:52px;height:52px;border-radius:50%;background:${m.bg||'#f1f5f9'};display:flex;align-items:center;justify-content:center;font-size:1.6rem">${m.icon||'👤'}</div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:900">${esc(r.client)}</div>
+        <div style="font-size:.82rem;color:#64748b;margin-top:2px">${m.label||r.member} ・ ${fmtDate(r.date)}</div>
+      </div>
+      <div style="margin-left:auto"><span class="badge badge-${r.result}">${RESULT_ICONS[r.result]||''} ${r.result}</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="background:#f8faff;border-radius:10px;padding:14px">
+        <div style="font-size:.65rem;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">着金額</div>
+        <div style="font-size:1.4rem;font-weight:900;color:${r.amount>0?'#10b981':'#94a3b8'}">${r.amount>0?fmtYen(r.amount):'¥0'}</div>
+      </div>
+      <div style="background:#f8faff;border-radius:10px;padding:14px">
+        <div style="font-size:.65rem;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">商品名</div>
+        <div style="font-size:.92rem;font-weight:700;color:#1e293b">${r.product ? esc(r.product) : '—'}</div>
+      </div>
+    </div>
+    ${r.recurl ? `<div style="margin-bottom:12px"><a class="rec-url-badge" href="${esc(r.recurl)}" target="_blank" style="font-size:.82rem;padding:8px 16px">🎬 録画を見る → ${esc(r.recurl.slice(0,40))}${r.recurl.length>40?'…':''}</a></div>` : ''}
+    ${recs.map(rc => `<div style="margin-bottom:8px"><audio src="${rc.url}" controls style="width:100%;border-radius:8px"></audio>${rc.note?`<div style="font-size:.75rem;color:#64748b;margin-top:4px">${esc(rc.note)}</div>`:''}</div>`).join('')}
+    ${r.memo ? `<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:.85rem;color:#78350f;line-height:1.6"><strong>📝 メモ：</strong> ${esc(r.memo)}</div>` : ''}
+    ${historyHtml}
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid #f1f5f9;display:flex;gap:10px">
+      <button onclick="document.getElementById('detail-modal').style.display='none';openEditModal(${r.id})" style="flex:1;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:none;border-radius:10px;padding:12px;font-size:.9rem;font-weight:800;cursor:pointer">✏️ 編集する</button>
+      ${r.result==='二回目遷移'?`<button onclick="document.getElementById('detail-modal').style.display='none';openUpdateModal(${r.id})" style="flex:1;background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:none;border-radius:10px;padding:12px;font-size:.9rem;font-weight:800;cursor:pointer">🔄 進捗更新</button>`:''}
+    </div>
+  `;
+  document.getElementById('detail-modal').style.display = 'flex';
+}
+document.getElementById('detail-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('detail-modal')) document.getElementById('detail-modal').style.display = 'none';
+});
+
+/* ══ 進捗更新 ══ */
+let updateTargetId = null;
+function openUpdateModal(id) {
+  updateTargetId = id;
+  document.getElementById('upd-result').value = '';
+  document.getElementById('upd-amount').value = '';
+  document.getElementById('upd-memo').value = '';
+  document.getElementById('update-modal').style.display = 'flex';
+}
+document.getElementById('update-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('update-modal')) document.getElementById('update-modal').style.display = 'none';
+});
+function saveUpdate() {
+  const newResult = document.getElementById('upd-result').value;
+  const newAmount = parseInt(document.getElementById('upd-amount').value) || 0;
+  const newMemo   = document.getElementById('upd-memo').value.trim();
+  if (!newResult) return showToast('❗ 結果を選択してください');
+  const idx = records.findIndex(r => r.id === updateTargetId);
+  if (idx < 0) return;
+  const old = records[idx];
+  if (!old.history) old.history = [];
+  // 元の結果を履歴に追加
+  old.history.push({ result: old.result, amount: old.amount, memo: old.memo, date: old.date });
+  // 最新状態を更新
+  old.result = newResult;
+  if (newAmount > 0) old.amount = newAmount;
+  if (newMemo) old.memo = newMemo;
+  old.date = new Date().toISOString().slice(0,10);
+  save(); render();
+  document.getElementById('update-modal').style.display = 'none';
+  showToast('✅ 進捗を更新しました！');
+}
+
+/* ══════════════════════════════════
+   編集モーダル
+══════════════════════════════════ */
+let editTargetId = null;
+function openEditModal(id) {
+  const r = records.find(x => x.id === id); if (!r) return;
+  editTargetId = id;
+  document.getElementById('edit-member').value = r.member || 'fukuchi';
+  document.getElementById('edit-client').value = r.client || '';
+  document.getElementById('edit-date').value = r.date || '';
+  document.getElementById('edit-result').value = r.result || '未成約';
+  document.getElementById('edit-amount').value = r.amount || '';
+  document.getElementById('edit-product').value = r.product || '';
+  document.getElementById('edit-recurl').value = r.recurl || '';
+  document.getElementById('edit-memo').value = r.memo || '';
+  document.getElementById('edit-modal').style.display = 'flex';
+}
+document.getElementById('edit-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('edit-modal')) document.getElementById('edit-modal').style.display = 'none';
+});
+function saveEdit() {
+  const idx = records.findIndex(r => r.id === editTargetId);
+  if (idx < 0) return;
+  const r = records[idx];
+  r.member  = document.getElementById('edit-member').value;
+  r.client  = document.getElementById('edit-client').value.trim();
+  r.date    = document.getElementById('edit-date').value;
+  r.result  = document.getElementById('edit-result').value;
+  r.amount  = parseInt(document.getElementById('edit-amount').value) || 0;
+  r.product = document.getElementById('edit-product').value.trim();
+  r.recurl  = document.getElementById('edit-recurl').value.trim();
+  r.memo    = document.getElementById('edit-memo').value.trim();
+  save(); render();
+  document.getElementById('edit-modal').style.display = 'none';
+  showToast('✅ 編集を保存しました！');
+}
+function deleteRecord() {
+  if (!confirm('このレコードを削除しますか？')) return;
+  records = records.filter(r => r.id !== editTargetId);
+  save(); render();
+  document.getElementById('edit-modal').style.display = 'none';
+  showToast('🗑 削除しました');
+}
+
+/* ══════════════════════════════════
+   録画モーダル
+══════════════════════════════════ */
+let currentRecId = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let recBlob = null;
+
+function openRecModal(id) {
+  currentRecId = id;
+  document.getElementById('rec-url').value = '';
+  document.getElementById('rec-note').value = '';
+  document.getElementById('rec-playback').style.display = 'none';
+  document.getElementById('rec-status').textContent = '';
+  document.getElementById('rec-start-btn').disabled = false;
+  document.getElementById('rec-stop-btn').disabled = true;
+  recBlob = null;
+  document.getElementById('rec-modal').style.display = 'flex';
+}
+function closeRecModal() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') mediaRecorder.stop();
+  document.getElementById('rec-modal').style.display = 'none';
+}
+document.getElementById('rec-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('rec-modal')) closeRecModal();
+});
+
+async function startRec() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      recBlob = new Blob(audioChunks, { type: 'audio/webm' });
+      const url = URL.createObjectURL(recBlob);
+      const pb = document.getElementById('rec-playback');
+      pb.src = url; pb.style.display = 'block';
+      stream.getTracks().forEach(t => t.stop());
+    };
+    mediaRecorder.start();
+    document.getElementById('rec-start-btn').disabled = true;
+    document.getElementById('rec-stop-btn').disabled = false;
+    let sec = 0;
+    const timer = setInterval(() => {
+      if (!mediaRecorder || mediaRecorder.state !== 'recording') { clearInterval(timer); return; }
+      document.getElementById('rec-status').innerHTML = `<span class="rec-badge"><span class="rec-dot"></span>録音中 ${sec}秒</span>`;
+      sec++;
+    }, 1000);
+  } catch(e) {
+    showToast('❗ マイクへのアクセスが必要です');
+  }
+}
+function stopRec() {
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    document.getElementById('rec-stop-btn').disabled = true;
+    document.getElementById('rec-status').textContent = '録音完了 ✅';
+  }
+}
+
+function saveRec() {
+  const url  = document.getElementById('rec-url').value.trim();
+  const note = document.getElementById('rec-note').value.trim();
+  const idx  = records.findIndex(r => r.id === currentRecId);
+  if (idx < 0) return;
+
+  if (url) { records[idx].recurl = url; }
+
+  if (recBlob) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (!records[idx].recordings) records[idx].recordings = [];
+      records[idx].recordings.push({ url: reader.result, note, date: new Date().toISOString().slice(0,10) });
+      save(); render();
+      showToast('🎙 録音を保存しました！');
+      closeRecModal();
+    };
+    reader.readAsDataURL(recBlob);
+    return;
+  }
+
+  if (url) { save(); render(); showToast('🎬 録画URLを保存しました！'); closeRecModal(); return; }
+  showToast('❗ URLまたは録音が必要です');
+}
+
+/* ══════════════════════════════════
+   コピペ一括インポート
+══════════════════════════════════ */
+const MEMBER_ALIASES = {
+  '福地': '福地雅哉', '福地雅哉': '福地雅哉', 'fukuchi': '福地雅哉',
+  '川合': '川合篤志', '川合篤志': '川合篤志', 'kawai': '川合篤志',
+  '袖野': '袖野椋可', '袖野椋可': '袖野椋可', 'sodeno': '袖野椋可',
+};
+const RESULT_ALIASES = {
+  '成約': '成約', '契約': '成約', 'seiyaku': '成約', '○': '成約', '◯': '成約',
+  '未成約': '未成約', '不成約': '未成約', '×': '未成約', '✗': '未成約', 'NG': '未成約', 'ng': '未成約',
+  '二回目': '二回目遷移', '二回目遷移': '二回目遷移', '2回目': '二回目遷移', 'リスケ': '二回目遷移', '再訪': '二回目遷移', '検討': '二回目遷移',
+  'キャンセル': 'キャンセル', 'cancel': 'キャンセル', 'キャン': 'キャンセル', '取消': 'キャンセル',
+  '決済待ち': '決済待ち', '決済': '決済待ち', '入金待ち': '決済待ち', '入金': '決済待ち', '待ち': '決済待ち',
+};
+
+let pasteRows = [];
+
+function parsePaste(text) {
+  const rows = [];
+
+  // ── フォーマット①: 報告書形式（キー：値）──
+  // 「日時：」「LINE名：」「成約結果：」などが含まれていたらこちらで処理
+  if (/日時[：:]/i.test(text) || /LINE名[：:]/i.test(text) || /成約結果[：:]/i.test(text)) {
+    const blocks = text.split(/【報告】|\n\n+/).filter(b => b.trim());
+    for (const block of blocks) {
+      const get = (keys, src) => {
+        for (const k of keys) {
+          const m = src.match(new RegExp(k + '[：:]\\s*(.+)', 'i'));
+          if (m && m[1].trim()) return m[1].trim();
+        }
+        return '';
+      };
+      const dateRaw  = get(['日時','日付','date'], block);
+      const client   = get(['LINE名','顧客名','お客様','客名','氏名','name'], block);
+      const resultRaw= get(['成約結果','結果','result'], block);
+      const recurl   = get(['録画','動画','loom','録音URL','recording'], block);
+      const amount   = parseAmount(get(['着金額','金額','amount','単価'], block));
+      const product  = get(['商品名','プラン','商品','plan'], block);
+      const member   = resolveMember(get(['担当','担当者','メンバー','member'], block));
+
+      // メモ: 客層・パスコード・その他
+      const memoKeys = ['客層','パスコード','passcode','備考','メモ','memo','コメント','状況'];
+      const memoParts = [];
+      for (const k of memoKeys) {
+        const m = block.match(new RegExp(k + '[：:]\\s*(.+)', 'i'));
+        if (m && m[1].trim()) memoParts.push(`${k}: ${m[1].trim()}`);
+      }
+      const memo = memoParts.join(' / ');
+
+      const date = parseDate(dateRaw) || new Date().toISOString().slice(0,10);
+      const result = resolveResult(resultRaw) || '';
+
+      if (client || result) {
+        rows.push({ member, client: client || '不明', date, result, amount, product, recurl, memo, recordings: [] });
+      }
+    }
+    if (rows.length > 0) return rows;
+  }
+
+  // ── フォーマット②: スプレッドシート・テキスト区切り ──
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  for (const line of lines) {
+    if (/^【/.test(line) || /^[-=＝]+$/.test(line)) continue;
+    const cols = line.includes('\t')
+      ? line.split('\t').map(c => c.trim())
+      : line.split(/[,，　 ]{1,3}/).map(c => c.trim()).filter(c => c);
+    if (cols.length < 2) continue;
+
+    let member = resolveMember(cols[0]);
+    let startIdx = member ? 1 : 0;
+    if (!member) member = '';
+
+    let result = '', resultIdx = -1;
+    for (let i = startIdx; i < cols.length; i++) {
+      const r = resolveResult(cols[i]);
+      if (r) { result = r; resultIdx = i; break; }
+    }
+
+    let client = '';
+    for (let i = startIdx; i < cols.length; i++) {
+      if (i === resultIdx) continue;
+      if (!resolveMember(cols[i]) && !resolveResult(cols[i]) && !isAmount(cols[i])) {
+        client = cols[i]; break;
+      }
+    }
+
+    let amount = 0;
+    for (const c of cols) { const a = parseAmount(c); if (a > 0) { amount = a; break; } }
+
+    const usedIdxs = new Set([0, cols.indexOf(client) >= 0 ? cols.indexOf(client) : -1, resultIdx]);
+    const memo = cols.filter((c,i) => !usedIdxs.has(i) && !isAmount(c) && c !== cols[0]).join(' ').trim();
+
+    if (result || client) {
+      rows.push({ member, client: client || '不明', result, amount, memo, recurl: '',
+        date: new Date().toISOString().slice(0,10), recordings: [] });
+    }
+  }
+  return rows;
+}
+
+function parseDate(s) {
+  if (!s) return '';
+  // 3/8, 3/8 13:30, 2026/3/8, 2026-03-08
+  const m = s.match(/(\d{1,4})[\/\-](\d{1,2})(?:[\/\-](\d{1,2}))?/);
+  if (!m) return '';
+  let y, mo, d;
+  if (m[3]) { // has 3 parts
+    if (parseInt(m[1]) > 100) { y = m[1]; mo = m[2]; d = m[3]; }
+    else { y = new Date().getFullYear(); mo = m[1]; d = m[2]; }
+  } else { y = new Date().getFullYear(); mo = m[1]; d = m[2]; }
+  return `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+function resolveMember(s) {
+  if (!s) return '';
+  const k = s.replace(/\s/g,'');
+  return MEMBER_ALIASES[k] || MEMBER_ALIASES[k.slice(0,2)] || '';
+}
+function resolveResult(s) {
+  if (!s) return '';
+  const k = s.replace(/\s/g,'');
+  return RESULT_ALIASES[k] || '';
+}
+function isAmount(s) { return /^[¥￥]?[\d,，万]+$/.test(s.replace(/\s/g,'')); }
+function parseAmount(s) {
+  const clean = s.replace(/[¥￥,，\s]/g,'');
+  if (/^\d+万$/.test(clean)) return parseInt(clean) * 10000;
+  if (/^\d+(\.\d+)?万$/.test(clean)) return Math.round(parseFloat(clean) * 10000);
+  if (/^\d+$/.test(clean)) return parseInt(clean);
+  return 0;
+}
+
+function previewPaste() {
+  const text = document.getElementById('paste-area').value;
+  pasteRows = parsePaste(text);
+  const preview = document.getElementById('paste-preview');
+  const body = document.getElementById('paste-preview-body');
+  document.getElementById('paste-count').textContent = pasteRows.length;
+
+  if (pasteRows.length === 0) { preview.style.display = 'none'; return; }
+  preview.style.display = 'block';
+
+  body.innerHTML = pasteRows.map((r, i) => {
+    const m = MEMBERS.find(x => x.key === r.member);
+    const memberHtml = m
+      ? `<span style="display:flex;align-items:center;gap:5px">${m.icon} ${m.label}</span>`
+      : `<select onchange="pasteRows[${i}].member=this.value" style="border:1.5px solid #fcd34d;border-radius:6px;padding:3px 8px;font-size:.78rem;color:var(--text);background:#fffbeb">
+          <option value="">❗ 選択</option>
+          ${MEMBERS.map(x => `<option value="${x.key}">${x.icon} ${x.label}</option>`).join('')}
+        </select>`;
+    const resultHtml = r.result
+      ? `<span class="badge badge-${r.result}">${RESULT_ICONS[r.result]} ${r.result}</span>`
+      : `<select onchange="pasteRows[${i}].result=this.value" style="border:1.5px solid #fca5a5;border-radius:6px;padding:3px 8px;font-size:.78rem;color:var(--text);background:#fef2f2">
+          <option value="">❗ 選択</option>
+          ${RESULTS.map(x => `<option value="${x}">${RESULT_ICONS[x]} ${x}</option>`).join('')}
+        </select>`;
+    const resultClass = `badge badge-${r.result}`;
+    return `<tr style="border-bottom:1px solid rgba(16,185,129,.1)">
+      <td style="padding:8px 12px">${memberHtml}</td>
+      <td style="padding:8px 12px;font-weight:700">${esc(r.client)}</td>
+      <td style="padding:8px 12px">${resultHtml}</td>
+      <td style="padding:8px 12px;color:${r.amount>0?'#059669':'#94a3b8'};font-weight:${r.amount>0?'700':'400'}">${r.amount>0?fmtYen(r.amount):'—'}</td>
+      <td style="padding:8px 12px;color:var(--muted);font-size:.8rem">${r.memo ? esc(r.memo.slice(0,30)) : '—'}</td>
+      <td style="padding:8px 12px"><button onclick="pasteRows.splice(${i},1);previewPaste()" style="background:none;border:none;cursor:pointer;color:#ef4444;font-size:.9rem">✕</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function importPaste() {
+  if (pasteRows.length === 0) return showToast('❗ 登録するデータがありません');
+  const noMember = pasteRows.filter(r => !r.member);
+  if (noMember.length > 0) return showToast('❗ 担当者が未選択の行があります');
+  const noResult = pasteRows.filter(r => !r.result);
+  if (noResult.length > 0) return showToast('❗ 結果が未選択の行があります');
+
+  pasteRows.forEach(r => {
+    records.unshift({ id: Date.now() + Math.random(), ...r });
+  });
+  save();
+  render();
+  document.getElementById('paste-area').value = '';
+  document.getElementById('paste-preview').style.display = 'none';
+  pasteRows = [];
+  showToast(`✅ ${pasteRows.length || ''}件を登録しました！`);
+}
+
+function clearPaste() {
+  document.getElementById('paste-area').value = '';
+  document.getElementById('paste-preview').style.display = 'none';
+  pasteRows = [];
+}
+
+function copyTemplate() {
+  const tmpl = `担当者\t顧客名\t結果\t着金額\tメモ\n福地雅哉\t田中様\t成約\t1000000\tスタンダードプラン\n川合篤志\t鈴木様\t二回目遷移\t\t3/15再訪予定\n袖野椋可\t佐藤様\t未成約\t\t検討中との回答`;
+  navigator.clipboard.writeText(tmpl).then(() => showToast('📋 テンプレをコピーしました！'));
+}
+
+/* ── INIT ── */
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月2000万円必達ダッシュボード 🔥</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#f59e0b;--gold-lt:#fffbeb;--gold-md:#fcd34d;
+  --green:#10b981;--green-lt:#ecfdf5;--green-md:#6ee7b7;
+  --blue:#3b82f6;--blue-lt:#eff6ff;--blue-md:#93c5fd;
+  --purple:#8b5cf6;--purple-lt:#f5f3ff;--purple-md:#c4b5fd;
+  --red:#ef4444;--red-lt:#fef2f2;
+  --cyan:#06b6d4;--pink:#ec4899;--orange:#f97316;
+  --bg:#f0f4ff;--surface:#ffffff;
+  --surface2:#f8faff;
+  --border:#e2e8f0;--border2:#f1f5f9;
+  --text:#0f172a;--muted:#475569;--light:#94a3b8;
+  --r:16px;
+  --shadow:0 1px 4px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 24px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.06);
+  --shadow-lg:0 12px 48px rgba(0,0,0,.12),0 4px 16px rgba(0,0,0,.08);
+  --shadow-color-gold:0 4px 24px rgba(245,158,11,.3);
+  --shadow-color-blue:0 4px 24px rgba(59,130,246,.25);
+  --shadow-color-purple:0 4px 24px rgba(139,92,246,.25);
+  --shadow-color-green:0 4px 24px rgba(16,185,129,.25);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Hiragino Sans',sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 15% 30%,rgba(59,130,246,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 85% 10%,rgba(139,92,246,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 90%,rgba(16,185,129,.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 90% 60%,rgba(245,158,11,.06) 0%,transparent 40%);
+}
+
+/* ── BUBBLES ── */
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;border-radius:50%;animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:.6}100%{transform:translateY(-100px) scale(1.2);opacity:0}}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 25%,#f093fb 50%,#f5576c 75%,#fda085 100%);
+  background-size:300% 300%;
+  animation:heroShift 8s ease infinite;
+  padding:72px 24px 80px;text-align:center;position:relative;overflow:hidden;
+}
+@keyframes heroShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,0) 60%);
+}
+
+.hero-confetti{position:absolute;inset:0;pointer-events:none;z-index:1}
+.confetti-dot{position:absolute;border-radius:50%;animation:float linear infinite}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-20px) rotate(720deg);opacity:0}}
+
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);
+  color:#fff;padding:8px 22px;border-radius:30px;
+  font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:28px;backdrop-filter:blur(12px);
+  box-shadow:0 4px 20px rgba(0,0,0,.1);
+  position:relative;z-index:2;
+}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.7),0 0 10px #fff}50%{opacity:.7;box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+
+.hero-title{
+  font-size:clamp(2.8rem,10vw,6rem);font-weight:900;letter-spacing:-.04em;
+  line-height:.9;margin-bottom:12px;position:relative;z-index:2;
+  color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+.hero-title em{
+  background:linear-gradient(135deg,#fff 0%,#fef9c3 40%,#fde68a 60%,#fff 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  font-style:normal;
+  animation:shimmer 3s linear infinite;
+  filter:drop-shadow(0 2px 8px rgba(255,255,255,.4));
+}
+@keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+.hero-sub{color:rgba(255,255,255,.9);font-size:.95rem;margin-bottom:12px;position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.1)}
+.hero-fire{font-size:1.5rem;animation:firePulse .8s ease-in-out infinite alternate;position:relative;z-index:2;display:inline-block}
+@keyframes firePulse{0%{transform:scale(1) rotate(-5deg)}100%{transform:scale(1.2) rotate(5deg)}}
+
+/* ── RING ── */
+.ring-section{display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;z-index:2;margin-top:24px}
+.ring-outer{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.ring-glow{position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),transparent 70%);animation:pulse-glow 3s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+.ring-center{position:absolute;text-align:center}
+.ring-pct{font-size:2.6rem;font-weight:900;color:#fff;letter-spacing:-.04em;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.ring-sub{font-size:.68rem;color:rgba(255,255,255,.8);letter-spacing:.06em;text-transform:uppercase}
+.ring-stats{display:flex;gap:40px;justify-content:center;color:#fff}
+.rstat{text-align:center}
+.rstat-val{font-size:1.1rem;font-weight:800}
+.rstat-key{font-size:.65rem;color:rgba(255,255,255,.75);margin-top:2px;letter-spacing:.04em}
+
+/* ── COUNTDOWN ── */
+.countdown-bar{display:flex;gap:12px;justify-content:center;margin-top:20px;position:relative;z-index:2}
+.cd-box{
+  background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);
+  border-radius:12px;padding:10px 16px;text-align:center;backdrop-filter:blur(12px);min-width:62px;
+  box-shadow:0 4px 16px rgba(0,0,0,.1);
+}
+.cd-num{font-size:1.5rem;font-weight:900;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cd-label{font-size:.6rem;color:rgba(255,255,255,.8);letter-spacing:.08em;text-transform:uppercase}
+
+/* ── SECTION ── */
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.section{padding:52px 0 0}
+.sec-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-icon{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;box-shadow:var(--shadow)}
+.sec-title{font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ── AI PREDICTION ── */
+.ai-prediction{
+  background:linear-gradient(135deg,#ede9fe,#dbeafe);
+  border:2px solid rgba(139,92,246,.2);border-radius:var(--r);
+  padding:32px;position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(139,92,246,.15),0 2px 8px rgba(59,130,246,.1);
+}
+.ai-prediction::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 100% 0%,rgba(139,92,246,.12),transparent 60%),
+             radial-gradient(ellipse at 0% 100%,rgba(59,130,246,.12),transparent 60%);
+}
+.ai-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;position:relative;z-index:1}
+.ai-badge{
+  background:linear-gradient(135deg,#8b5cf6,#3b82f6);
+  color:#fff;padding:5px 14px;border-radius:20px;
+  font-size:.7rem;font-weight:800;letter-spacing:.1em;
+  box-shadow:0 4px 16px rgba(139,92,246,.4);
+  animation:badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse{0%,100%{box-shadow:0 4px 16px rgba(139,92,246,.4)}50%{box-shadow:0 4px 30px rgba(139,92,246,.7),0 0 0 4px rgba(139,92,246,.1)}}
+.ai-title{font-size:1.1rem;font-weight:900;color:#1e1b4b}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;z-index:1}
+.ai-card{
+  background:#fff;border:1.5px solid rgba(139,92,246,.15);
+  border-radius:12px;padding:20px;text-align:center;
+  box-shadow:0 2px 12px rgba(139,92,246,.08);
+  transition:transform .2s,box-shadow .2s;
+}
+.ai-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(139,92,246,.15)}
+.ai-card-icon{font-size:1.8rem;margin-bottom:8px}
+.ai-card-label{font-size:.65rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.ai-card-value{font-size:1.5rem;font-weight:900;margin-bottom:4px}
+.ai-card-sub{font-size:.72rem;color:var(--muted)}
+.ai-actions{
+  margin-top:20px;padding-top:20px;border-top:1.5px solid rgba(139,92,246,.15);
+  position:relative;z-index:1;
+}
+.ai-actions-title{font-size:.7rem;font-weight:800;color:#6d28d9;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.ai-action-list{display:flex;flex-wrap:wrap;gap:10px}
+.ai-action-item{
+  background:#fff;border:1.5px solid rgba(139,92,246,.15);
+  border-radius:10px;padding:10px 16px;font-size:.8rem;color:#1e1b4b;
+  display:flex;align-items:center;gap:8px;flex:1;min-width:200px;
+  box-shadow:0 1px 4px rgba(139,92,246,.08);
+}
+.ai-action-num{
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,#8b5cf6,#3b82f6);
+  color:#fff;font-size:.65rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+/* ── REWARD ── */
+.reward{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:2px solid rgba(245,158,11,.3);border-radius:var(--r);
+  padding:32px 36px;display:flex;align-items:center;gap:28px;
+  box-shadow:var(--shadow-color-gold);
+  position:relative;overflow:hidden;
+}
+.reward::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 100% 50%,rgba(245,158,11,.12),transparent 60%);
+}
+.reward-emoji{font-size:4rem;flex-shrink:0;animation:swing 3s ease-in-out infinite;position:relative;z-index:1}
+@keyframes swing{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.05)}}
+.reward-tag{font-size:.65rem;font-weight:800;color:#d97706;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.reward-main{font-size:1.1rem;font-weight:800;color:#78350f;line-height:1.5;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.chip{background:#fff;border:1.5px solid rgba(245,158,11,.3);color:#92400e;padding:5px 14px;border-radius:20px;font-size:.76rem;font-weight:700;box-shadow:0 1px 4px rgba(245,158,11,.1)}
+.chip.big{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#fff;border-color:transparent;font-size:.9rem;font-weight:900;box-shadow:var(--shadow-color-gold)}
+
+/* ── MEMBER RANKING ── */
+.podium-section{margin-bottom:28px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;height:220px;margin-bottom:28px}
+.podium-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;flex:1;max-width:200px}
+.podium-avatar{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;position:relative;flex-shrink:0;border:3px solid #fff;box-shadow:var(--shadow-md)}
+.podium-avatar.rank1{
+  width:88px;height:88px;font-size:2.4rem;
+  background:linear-gradient(135deg,#fde68a,#f59e0b,#d97706);
+  box-shadow:0 0 0 4px rgba(245,158,11,.3),var(--shadow-color-gold);
+  animation:rankPulse 2.5s ease-in-out infinite;
+}
+@keyframes rankPulse{0%,100%{box-shadow:0 0 0 4px rgba(245,158,11,.3),0 8px 24px rgba(245,158,11,.3)}50%{box-shadow:0 0 0 8px rgba(245,158,11,.15),0 8px 40px rgba(245,158,11,.5)}}
+.podium-avatar.rank2{background:linear-gradient(135deg,#e2e8f0,#94a3b8,#64748b);box-shadow:0 0 0 3px rgba(148,163,184,.3),var(--shadow-md)}
+.podium-avatar.rank3{background:linear-gradient(135deg,#fed7aa,#f97316,#ea580c);box-shadow:0 0 0 3px rgba(249,115,22,.3),var(--shadow-md)}
+.podium-crown{position:absolute;top:-24px;font-size:1.6rem;animation:float-crown 2s ease-in-out infinite}
+@keyframes float-crown{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+.podium-name{font-size:.88rem;font-weight:900;color:#0f172a;text-align:center;white-space:nowrap}
+.podium-score{font-size:.72rem;color:var(--muted);text-align:center;margin-top:2px}
+.podium-block{
+  width:100%;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;font-weight:900;letter-spacing:.05em;
+}
+.podium-block.p1{height:120px;background:linear-gradient(180deg,#fef3c7,#fde68a);border:2px solid rgba(245,158,11,.3);border-bottom:none;color:#92400e;box-shadow:0 -4px 20px rgba(245,158,11,.15)}
+.podium-block.p2{height:85px;background:linear-gradient(180deg,#f1f5f9,#e2e8f0);border:2px solid rgba(148,163,184,.2);border-bottom:none;color:#475569;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.podium-block.p3{height:58px;background:linear-gradient(180deg,#ffedd5,#fed7aa);border:2px solid rgba(249,115,22,.2);border-bottom:none;color:#7c2d12;box-shadow:0 -4px 12px rgba(249,115,22,.1)}
+
+.rank-table-wrap{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow-md);
+}
+.rank-table{width:100%;border-collapse:collapse}
+.rank-table th{font-size:.65rem;font-weight:800;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;text-align:left;border-bottom:2px solid var(--border2);background:var(--surface2)}
+.rank-table th:not(:first-child){text-align:center}
+.rank-table td{padding:14px 16px;border-bottom:1px solid var(--border2)}
+.rank-table tr:last-child td{border-bottom:none}
+.rank-table tr:hover td{background:#f8faff}
+.rank-num{font-size:1rem;font-weight:900;width:32px;text-align:center}
+.rank-num.r1{color:#f59e0b}
+.rank-num.r2{color:#64748b}
+.rank-num.r3{color:#f97316}
+.rank-member-cell{display:flex;align-items:center;gap:12px}
+.rank-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;box-shadow:var(--shadow)}
+.rank-name{font-weight:800;font-size:.9rem;color:#0f172a}
+.rank-stat{text-align:center;font-size:.9rem;font-weight:700;color:#1e293b}
+.rank-score{font-size:1rem;font-weight:900;text-align:right;background:linear-gradient(135deg,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rank-bar{height:5px;background:var(--border2);border-radius:99px;overflow:hidden;margin-top:4px;width:80px}
+.rank-bar-fill{height:100%;border-radius:99px;width:0%;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+
+/* ── BENEFITS ── */
+.benefits{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.benefit{
+  background:#fff;border:1.5px solid var(--border);border-radius:12px;
+  padding:16px 18px;display:flex;align-items:flex-start;gap:12px;
+  box-shadow:var(--shadow);transition:all .25s;
+}
+.benefit:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#c7d2fe}
+.b-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.b-text{font-size:.82rem;line-height:1.6;color:var(--muted)}
+.b-text strong{color:var(--text)}
+
+/* ── KPI ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi-card{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  padding:24px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);transition:all .25s;
+}
+.kpi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--kpi-color)}
+.kpi-card::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%,var(--kpi-glow),transparent 70%);pointer-events:none}
+.kpi-label{font-size:.68rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.kpi-nums{display:flex;align-items:baseline;gap:4px;margin-bottom:8px}
+.kpi-cur{font-size:2.2rem;font-weight:900;letter-spacing:-.04em;color:var(--kpi-text)}
+.kpi-total{font-size:.9rem;color:var(--light)}
+.kpi-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:800;margin-bottom:12px;background:var(--kpi-bg);color:var(--kpi-text);border:1.5px solid var(--kpi-border)}
+.kpi-bar{height:7px;background:var(--border2);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.kpi-fill{height:100%;border-radius:99px;background:var(--kpi-color);width:0%;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.kpi-hint{font-size:.7rem;color:var(--light)}
+
+/* ── FUNNEL ── */
+.funnel-wrap{display:flex;flex-direction:column;gap:6px}
+.f-item{display:flex;align-items:stretch;gap:16px}
+.f-bar-col{flex:1;display:flex;flex-direction:column;gap:4px}
+.f-bar-track{background:#f1f5f9;border-radius:10px;overflow:hidden;border:1.5px solid var(--border);position:relative}
+.f-bar-fill{height:60px;border-radius:8px;display:flex;align-items:center;padding:0 20px;justify-content:space-between;width:0%;transition:width 1.8s cubic-bezier(.4,0,.2,1);min-width:120px}
+.f-bar-label{font-size:.85rem;font-weight:800;color:#fff;white-space:nowrap}
+.f-bar-val{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap}
+.f-right{width:130px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;text-align:right}
+.f-pct{font-size:1.2rem;font-weight:900}
+.f-pct-goal{font-size:.65rem;color:var(--light);margin-top:2px}
+.f-arrow{display:flex;align-items:center;gap:16px;margin:2px 0}
+.f-arrow-line{flex:1}
+.f-cvr-badge{background:#fff;border:1.5px solid var(--border);border-radius:20px;padding:4px 14px;font-size:.68rem;color:var(--muted);font-weight:600;white-space:nowrap;box-shadow:var(--shadow)}
+.f-arrow-spacer{width:130px;flex-shrink:0}
+
+/* ── WEEKS ── */
+.weeks{display:flex;flex-direction:column;gap:20px;padding-bottom:60px}
+.week-card{
+  background:#fff;border:1.5px solid var(--border);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--shadow-md);transition:all .25s;
+}
+.week-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.week-top{padding:22px 28px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--wk-from),var(--wk-to));position:relative;overflow:hidden}
+.week-top::after{content:'';position:absolute;right:-20px;top:-20px;width:120px;height:120px;background:rgba(255,255,255,.08);border-radius:50%}
+.week-info .week-period{font-size:.72rem;color:rgba(255,255,255,.8);font-weight:600;margin-bottom:4px}
+.week-info .week-goal{font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-.04em;text-shadow:0 2px 8px rgba(0,0,0,.1)}
+.week-info .week-sub{font-size:.72rem;color:rgba(255,255,255,.75);margin-top:2px}
+.week-pct-box{text-align:right;position:relative;z-index:1}
+.week-pct-num{font-size:2.2rem;font-weight:900;color:#fff}
+.week-pct-lbl{font-size:.65rem;color:rgba(255,255,255,.7);letter-spacing:.06em}
+.week-prog-bar{height:5px}
+.week-prog-fill{height:100%;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.week-body{padding:22px 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;background:#fff}
+.wkpi{display:flex;flex-direction:column;gap:5px}
+.wkpi-label{font-size:.67rem;font-weight:700;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.wkpi-nums{display:flex;align-items:baseline;gap:4px}
+.wkpi-cur{font-size:1.3rem;font-weight:900}
+.wkpi-tot{font-size:.78rem;color:var(--light)}
+.wkpi-pct{font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:4px;background:#f1f5f9;color:var(--muted);border:1px solid var(--border)}
+.wbar{height:5px;background:var(--border2);border-radius:99px;overflow:hidden}
+.wbar-fill{height:100%;border-radius:99px;width:0%;transition:width 1.6s cubic-bezier(.4,0,.2,1)}
+.wkpi-hint{font-size:.66rem;color:var(--light)}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.fade-up:nth-child(2){transition-delay:.08s}
+.fade-up:nth-child(3){transition-delay:.14s}
+.fade-up:nth-child(4){transition-delay:.2s}
+.fade-up:nth-child(5){transition-delay:.26s}
+
+/* ── PILLS ── */
+.pill-green{background:#dcfce7;color:#16a34a;border:1.5px solid #bbf7d0}
+.pill-blue{background:#dbeafe;color:#2563eb;border:1.5px solid #bfdbfe}
+.pill-purple{background:#ede9fe;color:#7c3aed;border:1.5px solid #ddd6fe}
+.pill-gold{background:#fef3c7;color:#d97706;border:1.5px solid #fde68a}
+.pill-gray{background:#f1f5f9;color:var(--muted);border:1.5px solid var(--border)}
+
+/* ── FOOTER ── */
+.footer{
+  text-align:center;padding:48px 20px 72px;color:var(--muted);font-size:.82rem;
+  border-top:1px solid var(--border);
+  background:linear-gradient(180deg,transparent,rgba(99,102,241,.04));
+}
+
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .ai-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hero{padding:52px 16px 60px}
+  .wrap{padding:0 14px}
+  .kpi-grid{grid-template-columns:1fr 1fr}
+  .benefits{grid-template-columns:1fr 1fr}
+  .week-body{grid-template-columns:1fr 1fr}
+  .reward{flex-direction:column;gap:16px}
+  .f-right{width:80px}
+  .podium{height:180px}
+  .podium-avatar.rank1{width:72px;height:72px;font-size:1.8rem}
+  .countdown-bar{gap:8px}
+  .ai-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ BUBBLES ════ -->
+<div id="bubbles"></div>
+
+<!-- ════════════ HERO ════════════ -->
+<div class="hero">
+  <div class="hero-confetti" id="confetti"></div>
+
+  <div style="display:flex;justify-content:flex-end;max-width:1020px;margin:0 auto 12px;position:relative;z-index:2">
+    <a href="results.html" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;padding:7px 18px;border-radius:20px;font-size:.78rem;font-weight:700;text-decoration:none;backdrop-filter:blur(8px);transition:all .2s;display:inline-flex;align-items:center;gap:6px">📋 商談結果まとめ →</a>
+  </div>
+  <div class="hero-tag">
+    <span class="live-dot"></span>
+    2026年3月　月次目標ダッシュボード
+  </div>
+
+  <h1 class="hero-title">月<em>2,000万円</em>必達</h1>
+  <p class="hero-sub">チーム全員で達成する — 諦めない、負けない、やり切る</p>
+  <div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,215,0,.25),rgba(255,165,0,.2));border:2px solid rgba(255,215,0,.6);border-radius:50px;padding:10px 28px;margin:10px 0;backdrop-filter:blur(8px)">
+    <span style="font-size:1.5rem">💰</span>
+    <span style="font-size:1.1rem;font-weight:900;color:#fff;letter-spacing:.04em">全員 <em style="font-size:1.6rem;color:#fde68a;text-shadow:0 0 20px rgba(255,220,0,.8)">月収100万円</em> 達成へ</span>
+    <span style="font-size:1.5rem">💰</span>
+  </div>
+  <div class="hero-fire">🔥🔥🔥</div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-bar">
+    <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="cd-label">日</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="cd-label">時間</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="cd-label">分</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="cd-label">秒</div></div>
+  </div>
+
+  <div class="ring-section">
+    <div class="ring-outer">
+      <div class="ring-glow"></div>
+      <svg width="200" height="200" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="14"/>
+        <circle cx="100" cy="100" r="84" fill="none"
+          stroke="url(#heroGrad)" stroke-width="14"
+          stroke-dasharray="528" stroke-dashoffset="528"
+          stroke-linecap="round" transform="rotate(-90 100 100)"
+          id="main-ring"/>
+        <defs>
+          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="50%" stop-color="#fef3c7"/>
+            <stop offset="100%" stop-color="#fde68a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-pct" id="hero-pct">0%</div>
+        <div class="ring-sub">月間進捗</div>
+      </div>
+    </div>
+    <div class="ring-stats">
+      <div class="rstat"><div class="rstat-val" style="color:rgba(255,255,255,.7)">¥0</div><div class="rstat-key">現在の売上</div></div>
+      <div style="color:rgba(255,255,255,.3);font-size:1.4rem;align-self:center">/</div>
+      <div class="rstat"><div class="rstat-val" style="color:#fff;text-shadow:0 0 20px rgba(255,255,255,.5)">¥20,000,000</div><div class="rstat-key">月間目標</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ════════════ AI PREDICTION ════════════ -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:linear-gradient(135deg,#ede9fe,#dbeafe)">🤖</div>
+    <div class="sec-title">週間 AI 予測</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="ai-prediction fade-up">
+    <div class="ai-header">
+      <div class="ai-badge">AI FORECAST</div>
+      <div class="ai-title">Week 1 達成シナリオ分析（3/9〜3/15）</div>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-card-icon">📈</div>
+        <div class="ai-card-label">現在ペース着地予測</div>
+        <div class="ai-card-value" style="color:#ef4444">¥0</div>
+        <div class="ai-card-sub">成約ゼロ継続の場合</div>
+      </div>
+      <div class="ai-card" style="border-color:rgba(245,158,11,.25);background:linear-gradient(135deg,#fffbeb,#fef9e7)">
+        <div class="ai-card-icon">🎯</div>
+        <div class="ai-card-label">Week1 目標達成確率</div>
+        <div class="ai-card-value" style="color:#d97706">32%</div>
+        <div class="ai-card-sub">リスト転換強化で68%へ↑</div>
+      </div>
+      <div class="ai-card" style="border-color:rgba(16,185,129,.25);background:linear-gradient(135deg,#ecfdf5,#f0fdf4)">
+        <div class="ai-card-icon">⚡</div>
+        <div class="ai-card-label">1日あたり必要成約</div>
+        <div class="ai-card-value" style="color:#059669">1.7件</div>
+        <div class="ai-card-sub">残り6日 / 目標10件</div>
+      </div>
+    </div>
+    <div class="ai-actions">
+      <div class="ai-actions-title">🤖 AI 推奨アクション</div>
+      <div class="ai-action-list">
+        <div class="ai-action-item">
+          <div class="ai-action-num">1</div>
+          <span>アポ取得済みの<strong style="color:#7c3aed">14件を即商談化</strong>。今週中に全件実施せよ</span>
+        </div>
+        <div class="ai-action-item">
+          <div class="ai-action-num">2</div>
+          <span>リスト<strong style="color:#7c3aed">63%消化済み</strong>。残り70件へのアポ打診を今日中に着手</span>
+        </div>
+        <div class="ai-action-item">
+          <div class="ai-action-num">3</div>
+          <span>商談クロージング率<strong style="color:#7c3aed">0→40%</strong>へ。トーク強化・ロープレを毎朝実施</span>
+        </div>
+        <div class="ai-action-item">
+          <div class="ai-action-num">4</div>
+          <span>新規リスト収集と並行し<strong style="color:#7c3aed">Week2・3の先行仕込み</strong>を今週から開始</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ REWARD ════════════ -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#fef3c7">🏆</div>
+    <div class="sec-title">達成したら全員で</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="reward fade-up">
+    <div class="reward-emoji">🏌️</div>
+    <div style="position:relative;z-index:1">
+      <div class="reward-tag">Team Celebration Reward</div>
+      <div class="reward-main">別府旅行 ／ ゴルフ2日間 ／ 高級宿2泊（1泊5万円）</div>
+      <div class="chips">
+        <span class="chip">📍 別府</span>
+        <span class="chip">⛳ ゴルフ 2日間</span>
+        <span class="chip">🛏 高級宿 2泊</span>
+        <span class="chip big">💰 全員で ¥1,000,000</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MEMBER RANKING ════════════ -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#fef3c7">👑</div>
+    <div class="sec-title">メンバーランキング</div>
+    <div class="sec-line"></div>
+    <button id="rank-refresh-btn" onclick="syncFromStorage();const b=this;b.textContent='✅ 更新中...';setTimeout(()=>b.textContent='🔄 今すぐ更新',1500)" style="margin-left:auto;padding:6px 16px;background:#3b82f6;color:#fff;border:none;border-radius:20px;font-size:.78rem;font-weight:700;cursor:pointer">🔄 今すぐ更新</button>
+  </div>
+  <div id="ranking-wrap">
+    <div style="text-align:center;padding:32px;color:#94a3b8;font-size:.9rem">読み込み中...</div>
+  </div>
+</div>
+
+<!-- ════════════ BENEFITS ════════════ -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#ede9fe">✨</div>
+    <div class="sec-title">達成で得られる価値</div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="benefits">
+    <div class="benefit fade-up"><div class="b-icon" style="background:#fef3c7">👑</div><div class="b-text">Cチームで<strong>圧倒的な発言権</strong>を得られる</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#dbeafe">📋</div><div class="b-text"><strong>広告リスト</strong>に優先的に当たれる</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#dcfce7">🎤</div><div class="b-text"><strong>セミナーリスト</strong>に当たれる</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#ede9fe">⭐</div><div class="b-text">セミナー<strong>主担当</strong>を任される可能性アップ</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#fee2e2">🔥</div><div class="b-text">仕事が<strong>楽しく</strong>なる</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#fef3c7">⚔️</div><div class="b-text">セミナーで<strong>戦える力</strong>が付く</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#dcfce7">💰</div><div class="b-text">安定的に<strong>月収100万円</strong>を目指せる土台</div></div>
+    <div class="benefit fade-up"><div class="b-icon" style="background:#cffafe">🆓</div><div class="b-text">今の生き方を脱し<strong>本当の自由</strong>を手にする</div></div>
+  </div>
+</div>
+
+<!-- ════════════ KPI ════════════ -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#dbeafe">📊</div>
+    <div class="sec-title">月間 KPI ダッシュボード</div>
+    <div class="sec-line"></div>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button onclick="openStatsEdit()" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap">✏️ KPI更新</button>
+      <button onclick="openWeekEdit()" style="background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap">📅 WEEK更新</button>
+    </div>
+  </div>
+  <!-- KPI テーブル -->
+  <div style="overflow-x:auto;margin-top:4px">
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <thead>
+        <tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff">
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap;border-radius:10px 0 0 0">📨 送信数</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">📞 アポ数</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">📈 アポ化率</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">🤝 面談数</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">✅ 成約数</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">🏆 成約率</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">💰 売上</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap">💴 着金額</th>
+          <th style="padding:10px 14px;text-align:center;white-space:nowrap;border-radius:0 10px 0 0">⏳ 着金残額</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#fff;text-align:center;font-weight:800;font-size:1rem">
+          <td style="padding:16px 14px;color:#667eea" id="kpi-sends">79</td>
+          <td style="padding:16px 14px;color:#8b5cf6" id="kpi-appts">32</td>
+          <td style="padding:16px 14px;color:#3b82f6" id="kpi-appt-rate">16%</td>
+          <td style="padding:16px 14px;color:#10b981" id="kpi-meetings">5</td>
+          <td style="padding:16px 14px;color:#10b981" id="kpi-contracts">2</td>
+          <td style="padding:16px 14px;color:#f59e0b" id="kpi-contract-rate">40%</td>
+          <td style="padding:16px 14px;color:#10b981" id="kpi-sales">¥59.8万</td>
+          <td style="padding:16px 14px;color:#64748b" id="kpi-received">¥59.8万</td>
+          <td style="padding:16px 14px;color:#ef4444" id="kpi-remaining">¥313.2万</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════ FUNNEL ════════════ -->
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#cffafe">🔽</div>
+    <div class="sec-title">営業ファネル（実績 vs 目標）</div>
+    <div class="sec-line"></div>
+    <button onclick="openGoalEdit()" style="margin-left:auto;background:#f1f5f9;color:#475569;border:1.5px solid #e2e8f0;border-radius:8px;padding:8px 14px;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap">🎯 目標を設定</button>
+  </div>
+  <div id="funnel-cards" style="display:flex;flex-direction:column;gap:6px"></div>
+</div>
+
+<!-- ════════════ WEEKS ════════════ -->
+<div class="section" style="padding-bottom:0">
+  <div class="sec-header">
+    <div class="sec-icon" style="background:#dbeafe">📅</div>
+    <div class="sec-title">週間ブレイクダウン</div>
+    <div class="sec-line"></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:16px">
+<div class="weeks" id="weeks-wrap">
+
+</div>
+</div>
+</div><!-- .wrap -->
+
+<div class="footer">
+  <div style="font-size:1.5rem;margin-bottom:8px">🔥💪🔥</div>
+  絶対にやり遂げる — 2026年3月　福地・川合・袖野　チーム一丸<br>
+  <span style="font-size:.7rem;opacity:.5;margin-top:4px;display:block">Powered by Team Dashboard</span>
+</div>
+
+<script>
+/* ── BUBBLES ── */
+const bb = document.getElementById('bubbles');
+const bcols = ['rgba(59,130,246,.15)','rgba(139,92,246,.15)','rgba(16,185,129,.12)','rgba(245,158,11,.12)','rgba(236,72,153,.12)','rgba(6,182,212,.12)'];
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  const size = Math.random() * 60 + 20;
+  b.className = 'bubble';
+  b.style.cssText = `
+    width:${size}px;height:${size}px;
+    background:${bcols[Math.floor(Math.random()*bcols.length)]};
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*12+10}s;
+    animation-delay:${Math.random()*10}s;
+    backdrop-filter:blur(1px);
+  `;
+  bb.appendChild(b);
+}
+
+/* ── CONFETTI DOTS ── */
+const confetti = document.getElementById('confetti');
+const cols = ['#fde68a','#fff','#c4b5fd','#6ee7b7','#bae6fd','#fbcfe8'];
+for (let i = 0; i < 40; i++) {
+  const d = document.createElement('div');
+  const sz = Math.random() * 7 + 3;
+  d.style.cssText = `
+    width:${sz}px;height:${sz}px;
+    background:${cols[Math.floor(Math.random()*cols.length)]};
+    left:${Math.random()*100}%;
+    animation-duration:${Math.random()*9+7}s;
+    animation-delay:${Math.random()*8}s;
+    opacity:${Math.random()*.5+.2};
+  `;
+  d.className = 'confetti-dot';
+  confetti.appendChild(d);
+}
+
+/* ── COUNTDOWN ── */
+function updateCountdown() {
+  const end = new Date('2026-03-31T23:59:59+09:00');
+  const now = new Date();
+  let diff = Math.max(0, end - now);
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hrs  = Math.floor(diff / 3600000);  diff %= 3600000;
+  const mins = Math.floor(diff / 60000);    diff %= 60000;
+  const secs = Math.floor(diff / 1000);
+  document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hrs).padStart(2,'0');
+  document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ── MAIN RING ── */
+const ring = document.getElementById('main-ring');
+setTimeout(() => {
+  ring.style.transition = 'stroke-dashoffset 2.5s cubic-bezier(.4,0,.2,1)';
+  ring.style.strokeDashoffset = 528;
+}, 500);
+
+/* ── COUNTER ── */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  if (target === 0) return;
+  let start = null;
+  const duration = 1500;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(ease * target);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ── OBSERVER ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    entry.target.querySelectorAll('[data-w]').forEach(el => {
+      setTimeout(() => { el.style.width = el.dataset.w + '%'; }, 200);
+    });
+    entry.target.querySelectorAll('.counter').forEach(el => {
+      setTimeout(() => animateCounter(el), 300);
+    });
+    observer.unobserve(entry.target);
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+const kpiGrid = document.querySelector('.kpi-grid');
+if (kpiGrid) {
+  const obs = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    kpiGrid.querySelectorAll('[data-w]').forEach(el => setTimeout(() => { el.style.width = el.dataset.w + '%'; }, 300));
+    kpiGrid.querySelectorAll('.counter').forEach(el => setTimeout(() => animateCounter(el), 400));
+    obs.disconnect();
+  }, { threshold: 0.2 });
+  obs.observe(kpiGrid);
+}
+
+const funnelWrap = document.querySelector('.funnel-wrap');
+if (funnelWrap) {
+  const obs2 = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    funnelWrap.querySelectorAll('[data-w]').forEach((el, i) => setTimeout(() => { el.style.width = el.dataset.w + '%'; }, i * 200 + 200));
+    obs2.disconnect();
+  }, { threshold: 0.2 });
+  obs2.observe(funnelWrap);
+}
+
+/* ══ APIから成績を動的反映 ══ */
+async function syncFromStorage() {
+  let records = [];
+  try {
+    const res = await fetch('/api/records');
+    if (res.ok) records = await res.json();
+  } catch(e) {
+    records = JSON.parse(localStorage.getItem('deal-results-v1') || '[]');
+  }
+  if (!records.length) return;
+
+  const MKEYS = ['福地雅哉','川合篤志','袖野椋可'];
+  const MLABEL = {'福地雅哉':'福地 雅哉','川合篤志':'川合 篤志','袖野椋可':'袖野 椋可'};
+  const ICONS  = {'福地雅哉':'🦁','川合篤志':'🤙','袖野椋可':'🌟'};
+  const BGTOP  = {'福地雅哉':'linear-gradient(135deg,#fef3c7,#fde68a)','川合篤志':'linear-gradient(135deg,#dbeafe,#bfdbfe)','袖野椋可':'linear-gradient(135deg,#ffedd5,#fed7aa)'};
+  const BARGRAD= {'福地雅哉':'linear-gradient(90deg,#f59e0b,#fbbf24)','川合篤志':'linear-gradient(90deg,#3b82f6,#60a5fa)','袖野椋可':'linear-gradient(90deg,#f97316,#fb923c)'};
+
+  const stats = {};
+  MKEYS.forEach(k => {
+    const recs = records.filter(r => r.member === k);
+    const won  = recs.filter(r => r.result === '成約' || r.result === '決済待ち');
+    stats[k] = { meetings: recs.length, contracts: won.length, amount: won.reduce((s,r)=>s+(r.amount||0),0) };
+  });
+
+  const sorted = [...MKEYS].sort((a,b) => stats[b].amount - stats[a].amount || stats[b].contracts - stats[a].contracts);
+
+  function fmtY(n){ return n>=10000?'¥'+(n/10000).toFixed(n%10000===0?0:1)+'万':'¥'+n.toLocaleString(); }
+
+  // ランキング全体レンダリング
+  const wrap = document.getElementById('ranking-wrap');
+  if (wrap) {
+    const maxAmt = Math.max(...MKEYS.map(k=>stats[k].amount), 1);
+    const RI = ['🥇','🥈','🥉'];
+    const RANKCLASS = ['rank1','rank2','rank3'];
+    const podOrder = [sorted[1], sorted[0], sorted[2]]; // 2位,1位,3位の順
+
+    wrap.innerHTML = `
+    <div class="podium-section">
+      <div class="podium">
+        ${podOrder.map((k,i) => {
+          const s = stats[k];
+          const rankIdx = sorted.indexOf(k);
+          const isFirst = rankIdx === 0;
+          return `<div class="podium-col">
+            <div class="podium-avatar ${RANKCLASS[rankIdx]}" style="${isFirst?'position:relative':''}">
+              ${isFirst?'<span class="podium-crown">👑</span>':''}
+              ${ICONS[k]}
+            </div>
+            <div class="podium-name" style="${isFirst?'font-size:.92rem;color:#d97706':''}">${MLABEL[k]}</div>
+            <div class="podium-score" style="${isFirst?'color:#f59e0b;font-weight:800':''}">着金額 ${fmtY(s.amount)}</div>
+            <div class="podium-block p${rankIdx+1}">${rankIdx+1}位</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="rank-table-wrap">
+        <table class="rank-table">
+          <thead><tr>
+            <th style="width:48px">順位</th>
+            <th>メンバー</th>
+            <th>🤝 商談</th>
+            <th>✅ 成約</th>
+            <th>💴 着金額</th>
+          </tr></thead>
+          <tbody>
+            ${sorted.map((k,i) => {
+              const s = stats[k];
+              const pct = Math.round(s.amount/maxAmt*100);
+              return `<tr>
+                <td><div class="rank-num r${i+1}">${RI[i]}</div></td>
+                <td><div class="rank-member-cell"><div class="rank-icon" style="background:${BGTOP[k]}">${ICONS[k]}</div><div class="rank-name">${MLABEL[k]}</div></div></td>
+                <td class="rank-stat" style="color:#3b82f6">${s.meetings}</td>
+                <td class="rank-stat" style="color:#10b981">${s.contracts}</td>
+                <td><div class="rank-score">${fmtY(s.amount)}</div><div class="rank-bar"><div class="rank-bar-fill" style="background:${BARGRAD[k]};width:${pct}%"></div></div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="text-align:center;margin-top:10px;font-size:.7rem;color:var(--light)">
+        ※ 着金額 = 成約・決済待ち案件の合計金額　リアルタイム更新
+      </div>
+    </div>`;
+  }
+
+  // ヒーローリング & 月間進捗
+  const TARGET = 20000000;
+  const totalAmt = records.filter(r=>r.result==='成約'||r.result==='決済待ち').reduce((s,r)=>s+(r.amount||0),0);
+  const pct = Math.min(Math.round(totalAmt/TARGET*100),100);
+  const ring = document.getElementById('main-ring');
+  const heroPct = document.getElementById('hero-pct');
+  if (ring) { setTimeout(()=>{ ring.style.transition='stroke-dashoffset 2.5s cubic-bezier(.4,0,.2,1)'; ring.style.strokeDashoffset = 528 - 528*pct/100; },500); }
+  if (heroPct) heroPct.textContent = pct + '%';
+  const rstats = document.querySelectorAll('.rstat-val');
+  if (rstats[0] && totalAmt > 0) { rstats[0].textContent = fmtY(totalAmt); rstats[0].style.color = '#fde68a'; }
+  // KPI表の着金額をレコードから自動計算で上書き
+  const _el = id => document.getElementById(id);
+  if(_el('kpi-received')) _el('kpi-received').textContent = fmtY(totalAmt);
+
+  // KPIカウンター上書き
+  const totalContracts = records.filter(r=>r.result==='成約').length;
+  const totalMeetings  = records.length;
+  document.querySelectorAll('.kpi-card').forEach(card => {
+    const label = card.querySelector('.kpi-label')?.textContent || '';
+    const counter = card.querySelector('.counter');
+    if (!counter) return;
+    if (label.includes('成約')) counter.dataset.target = totalContracts;
+    if (label.includes('商談')) counter.dataset.target = totalMeetings;
+  });
+  window._lastRecords = records;
+  renderWeeks(records, window._lastStats||{});
+
+}
+
+/* ══ 週間集計 ══ */
+const WEEKS = [
+  { label:'Week 1', from:'2026-03-09', to:'2026-03-15', goal:10000000,
+    color:'#3b82f6', grad:'--wk-from:#3b82f6;--wk-to:#6366f1', fill:'linear-gradient(90deg,#fde68a,#fbbf24)',
+    contracts_goal:10, contracts_unit:100, meetings_goal:25, meetings_unit:100, appts_goal:40, list_goal:130,
+    statsKey:{appts:'w1_appts', list:'w1_list'} },
+  { label:'Week 2', from:'2026-03-16', to:'2026-03-22', goal:7000000,
+    color:'#8b5cf6', grad:'--wk-from:#8b5cf6;--wk-to:#ec4899', fill:'linear-gradient(90deg,#f9a8d4,#fce7f3)',
+    contracts_goal:12, contracts_unit:60, meetings_goal:30, meetings_unit:60, appts_goal:40, list_goal:null,
+    statsKey:{appts:'w2_appts', list:null} },
+  { label:'Week 3', from:'2026-03-23', to:'2026-03-29', goal:3000000,
+    color:'#10b981', grad:'--wk-from:#10b981;--wk-to:#06b6d4', fill:'linear-gradient(90deg,#a7f3d0,#6ee7b7)',
+    contracts_goal:5,  contracts_unit:60, meetings_goal:10, meetings_unit:60, appts_goal:20, list_goal:null,
+    statsKey:{appts:'w3_appts', list:null} },
+];
+
+function wBar(cur, goal, color) {
+  const pct = goal > 0 ? Math.min(Math.round(cur/goal*100), 100) : 0;
+  const over = cur >= goal && goal > 0;
+  return `
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${color};border-radius:99px;transition:width 1s ease"></div>
+      </div>
+      <span style="font-size:.68rem;font-weight:800;color:${over?'#fde68a':'rgba(255,255,255,.8)'};white-space:nowrap">${over?'🎯':pct+'%'}</span>
+    </div>`;
+}
+
+function renderWeeks(records, stats) {
+  const wrap = document.getElementById('weeks-wrap');
+  if (!wrap) return;
+  const fmtY = n => n >= 10000 ? '¥'+(n/10000).toFixed(n%10000===0?0:1)+'万' : '¥'+n.toLocaleString();
+  const fmtDate = s => { const [,m,d] = s.split('-'); return `${parseInt(m)}月${parseInt(d)}日`; };
+
+  wrap.innerHTML = WEEKS.map((w, i) => {
+    const wrecs     = records.filter(r => r.date >= w.from && r.date <= w.to);
+    const meetings  = wrecs.length;
+    const contracts = wrecs.filter(r => r.result === '成約').length;
+    const sales     = wrecs.filter(r => r.result === '成約').reduce((s,r) => s+(r.amount||0), 0);
+    const pending   = wrecs.filter(r => r.result === '決済待ち').reduce((s,r) => s+(r.amount||0), 0);
+    const total     = sales + pending;
+    const goalPct   = w.goal > 0 ? Math.min(Math.round(total/w.goal*100), 100) : 0;
+    const appts     = stats[w.statsKey.appts] || 0;
+    const listCur   = w.statsKey.list ? (stats[w.statsKey.list] || 0) : 0;
+    const isNow     = new Date() >= new Date(w.from) && new Date() <= new Date(w.to+'T23:59:59');
+
+    const kpis = [
+      { icon:'✅', label:'成約数', cur:contracts, goal:w.contracts_goal, hint:`平均単価 ${w.contracts_unit}万円`, sub:`着金 ${fmtY(sales)}`, color:'#4ade80' },
+      { icon:'🤝', label:'商談数', cur:meetings,  goal:w.meetings_goal,  hint:`平均単価 ${w.meetings_unit}万円`, sub:`売上 ${fmtY(total)}`, color:'#60a5fa' },
+      { icon:'📞', label:'アポ数', cur:appts,      goal:w.appts_goal,    hint:'',  sub:'', color:'#c4b5fd' },
+      ...(w.list_goal ? [{ icon:'📋', label:'リスト数', cur:listCur, goal:w.list_goal, hint:'', sub:'', color:'#fde68a' }] : []),
+    ];
+
+    return `
+    <div class="week-card" style="${w.grad}">
+      <!-- ヘッダー -->
+      <div class="week-top">
+        <div class="week-info">
+          <div class="week-period">📅 ${w.label}　${fmtDate(w.from)}〜${fmtDate(w.to)}${isNow ? ' <span style="background:rgba(255,255,255,.25);border-radius:20px;padding:2px 10px;font-size:.72rem">⚡ 今週</span>' : ''}</div>
+          <div class="week-goal">${fmtY(w.goal)}</div>
+          <div class="week-sub">■ 目標売上</div>
+        </div>
+        <div class="week-pct-box">
+          <div class="week-pct-num">${goalPct}%</div>
+          <div class="week-pct-lbl">週間進捗</div>
+        </div>
+      </div>
+      <!-- 売上バー -->
+      <div class="week-prog-bar" style="background:rgba(255,255,255,.2)">
+        <div class="week-prog-fill" style="width:${goalPct}%;background:${w.fill}"></div>
+      </div>
+      <!-- KPI グリッド -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding:0 0 14px">
+        ${kpis.map(k => `
+        <div style="background:#f8faff;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px">
+          <div style="font-size:.68rem;font-weight:700;color:#64748b;margin-bottom:4px">${k.icon} ${k.label}</div>
+          <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:6px">
+            <span style="font-size:1.6rem;font-weight:900;color:#0f172a;line-height:1">${k.cur}</span>
+            <span style="font-size:.75rem;color:#94a3b8">/ ${k.goal}件</span>
+          </div>
+          ${wBar(k.cur, k.goal, k.color)}
+          ${(k.hint||k.sub) ? `<div style="margin-top:6px;display:flex;flex-direction:column;gap:2px">
+            ${k.hint?`<div style="font-size:.72rem;font-weight:600;color:#64748b">${k.hint}</div>`:''}
+            ${k.sub?`<div style="font-size:.72rem;font-weight:700;color:#7c3aed">${k.sub}</div>`:''}
+          </div>` : ''}
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ══ KPI stats ══ */
+function fmtY(n){ return n>=10000?'¥'+(n/10000).toFixed(n%10000===0?0:1)+'万':'¥'+n.toLocaleString(); }
+async function loadStats() {
+  try {
+    const res = await fetch('/api/stats');
+    if (!res.ok) return;
+    const s = await res.json();
+    const el = id => document.getElementById(id);
+    if(el('kpi-sends'))        el('kpi-sends').textContent        = s.sends || 0;
+    if(el('kpi-appts'))        el('kpi-appts').textContent        = s.appts || 0;
+    const apptRate = s.appts > 0 ? Math.round(s.meetings / s.appts * 100) : 0;
+    if(el('kpi-appt-rate'))    el('kpi-appt-rate').textContent    = apptRate + '%';
+    if(el('kpi-meetings'))     el('kpi-meetings').textContent     = s.meetings || 0;
+    if(el('kpi-contracts'))    el('kpi-contracts').textContent    = s.contracts || 0;
+    if(el('kpi-contract-rate'))el('kpi-contract-rate').textContent= (s.contract_rate||0) + '%';
+    if(el('kpi-sales'))        el('kpi-sales').textContent        = fmtY(s.sales||0);
+    if(el('kpi-received'))     el('kpi-received').textContent     = fmtY(s.received||0);
+    if(el('kpi-remaining'))    el('kpi-remaining').textContent    = fmtY(s.remaining||0);
+
+    // ファネル更新
+    const sends = s.sends||0, appts = s.appts||0, meetings = s.meetings||0, contracts = s.contracts||0;
+    const sg = s.sends_goal||1, ag = s.appts_goal||1, mg = s.meetings_goal||1, cg = s.contracts_goal||1;
+    window._lastStats = s;
+    if (window._lastRecords) renderWeeks(window._lastRecords, s);
+
+    renderFunnel([
+      { icon:'📨', label:'送信',  cur:sends,     goal:sg, color:'#f59e0b', grad:'linear-gradient(90deg,#f59e0b,#fbbf24)', cvr: null },
+      { icon:'📞', label:'アポ',  cur:appts,     goal:ag, color:'#8b5cf6', grad:'linear-gradient(90deg,#8b5cf6,#a78bfa)', cvr: apptRate+'%', cvrLabel:'アポ化率（面談/アポ）' },
+      { icon:'🤝', label:'面談',  cur:meetings,  goal:mg, color:'#3b82f6', grad:'linear-gradient(90deg,#3b82f6,#60a5fa)', cvr: appts>0?(meetings/appts*100).toFixed(1)+'%':'—', cvrLabel:'アポ→面談率' },
+      { icon:'✅', label:'成約',  cur:contracts, goal:cg, color:'#10b981', grad:'linear-gradient(90deg,#10b981,#34d399)', cvr: (s.contract_rate||0)+'%', cvrLabel:'成約率' },
+    ]);
+  } catch(e) {}
+}
+
+function renderFunnel(steps) {
+  const wrap = document.getElementById('funnel-cards');
+  if (!wrap) return;
+  wrap.innerHTML = steps.map((st, i) => {
+    const pct = Math.min(st.goal > 0 ? st.cur / st.goal * 100 : 0, 100);
+    const pctRound = pct.toFixed(1);
+    const over = st.cur >= st.goal;
+    const cvrHtml = st.cvr !== null ? `
+      <div style="display:flex;align-items:center;justify-content:center;padding:4px 0 2px;color:#64748b;font-size:.75rem;font-weight:600;gap:6px">
+        <span style="font-size:.65rem;opacity:.5">▼</span>
+        <span>${st.cvrLabel}：<strong style="color:${parseFloat(st.cvr)>=100?'#10b981':parseFloat(st.cvr)>=30?'#059669':parseFloat(st.cvr)>=10?'#f59e0b':'#ef4444'}">${st.cvr}</strong></span>
+      </div>` : '';
+    return `${i>0?cvrHtml:''}
+    <div style="background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1.5px solid ${over?st.color+'44':'#f1f5f9'}">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:36px;height:36px;border-radius:10px;background:${st.grad};display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 2px 8px ${st.color}44">${st.icon}</div>
+          <div>
+            <div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase">${st.label}</div>
+            <div style="font-size:1.5rem;font-weight:900;color:${st.color};line-height:1">${st.cur}<span style="font-size:.75rem;font-weight:600;color:#94a3b8;margin-left:2px">件</span></div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:.65rem;color:#94a3b8;font-weight:600;margin-bottom:2px">目標</div>
+          <div style="font-size:1.1rem;font-weight:800;color:#334155">${st.goal}<span style="font-size:.7rem;color:#94a3b8">件</span></div>
+          <div style="font-size:.75rem;font-weight:800;padding:2px 8px;border-radius:20px;margin-top:4px;display:inline-block;background:${over?'#dcfce7':'#f1f5f9'};color:${over?'#059669':'#64748b'}">${over?'🎯 達成！':pctRound+'%'}</div>
+        </div>
+      </div>
+      <div style="height:8px;background:#f1f5f9;border-radius:99px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${st.grad};border-radius:99px;transition:width 1s ease"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.7rem;color:#94a3b8">
+        <span>実績 ${st.cur}件</span><span>目標 ${st.goal}件まで あと ${Math.max(st.goal-st.cur,0)}件</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openGoalEdit() {
+  fetch('/api/stats').then(r=>r.json()).then(s => {
+    const fields = [
+      ['送信 目標件数',  'sends_goal',    s.sends_goal||200],
+      ['アポ 目標件数',  'appts_goal',    s.appts_goal||20],
+      ['面談 目標件数',  'meetings_goal', s.meetings_goal||10],
+      ['成約 目標件数',  'contracts_goal',s.contracts_goal||5],
+    ];
+    const result = {...s};
+    for (const [label, key, def] of fields) {
+      const val = prompt(label + ' を入力', def);
+      if (val === null) return;
+      result[key] = parseInt(val) || 0;
+    }
+    fetch('/api/stats', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(result) })
+      .then(() => loadStats());
+  });
+}
+loadStats();
+
+async function openStatsEdit() {
+  let s = {};
+  try { s = await fetch('/api/stats').then(r=>r.json()); } catch(e){}
+  const fields = [
+    ['送信数',      'sends',         s.sends||0],
+    ['アポ数',      'appts',         s.appts||0],
+    ['面談数',      'meetings',      s.meetings||0],
+    ['成約数',      'contracts',     s.contracts||0],
+    ['成約率(%)',   'contract_rate', s.contract_rate||0],
+    ['売上(円)',    'sales',         s.sales||0],
+    ['着金額(円)',  'received',      s.received||0],
+    ['着金残額(円)','remaining',     s.remaining||0],
+  ];
+  const result = {...s};
+  for (const [label, key, def] of fields) {
+    const val = prompt(label + ' を入力', def);
+    if (val === null) return;
+    result[key] = parseInt(String(val).replace(/[¥,万]/g,'')) || 0;
+  }
+  await fetch('/api/stats', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(result) });
+  loadStats();
+}
+
+async function openWeekEdit() {
+  let s = {};
+  try { s = await fetch('/api/stats').then(r=>r.json()); } catch(e){}
+  const fields = [
+    ['Week1 アポ数',   'w1_appts', s.w1_appts||0],
+    ['Week1 リスト数', 'w1_list',  s.w1_list||0],
+    ['Week2 アポ数',   'w2_appts', s.w2_appts||0],
+    ['Week3 アポ数',   'w3_appts', s.w3_appts||0],
+  ];
+  const result = {...s};
+  for (const [label, key, def] of fields) {
+    const val = prompt(label + ' を入力', def);
+    if (val === null) return;
+    result[key] = parseInt(String(val).replace(/[¥,万]/g,'')) || 0;
+  }
+  await fetch('/api/stats', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(result) });
+  loadStats();
+  renderWeeks(window._lastRecords||[], result);
+}
+
+syncFromStorage();
+setInterval(syncFromStorage, 30000);
+</script>
+</body>
+</html>
