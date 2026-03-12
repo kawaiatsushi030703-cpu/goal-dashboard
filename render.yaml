@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: goal-dashboard
+    runtime: python
+    startCommand: python3 server.py
+    envVars:
+      - key: TURSO_URL
+        value: libsql://goal-dashboard-kawaiatsushi030703-cpu.aws-ap-northeast-1.turso.io
+      - key: TURSO_TOKEN
+        value: eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3NzMyOTQ1NTAsImlkIjoiMDE5Y2UwOTctNWMwMS03NzJkLTk0NTYtMGQ1OWZlNjFjNjg0IiwicmlkIjoiZTg0MWE2NDItYzFiNi00ZTYxLTk5NDQtNDAxOGQwOGVmNmZiIn0.aQRPqjEf5ETsDdgkFz-DdT6tMYilwPnJKrj3LZWgWIeZ_MTAW-3zsfzBwpZUppIIWEYk8K7R9QtjYOlUo05TAA
